@@ -1,5 +1,7 @@
 <div align="center">
 
+[English](README.en.md) · **简体中文**
+
 <img src="assets/oosp-banner.svg" alt="OOSP — Object-Oriented Software Practice" width="100%">
 
 <br><br>
@@ -12,9 +14,6 @@
 
 ![Markdown](https://img.shields.io/badge/AI%20spec-Markdown-000000?style=flat-square&logo=markdown&logoColor=white)
 ![HTML5](https://img.shields.io/badge/human%20docs-HTML-E34F26?style=flat-square&logo=html5&logoColor=white)
-
-**站在巨人的肩上**
-
 ![Kubernetes](https://img.shields.io/badge/Kubernetes-326CE5?style=flat-square&logo=kubernetes&logoColor=white)
 ![Stripe](https://img.shields.io/badge/Stripe-635BFF?style=flat-square&logo=stripe&logoColor=white)
 ![SQLite](https://img.shields.io/badge/SQLite-003B57?style=flat-square&logo=sqlite&logoColor=white)
@@ -22,15 +21,15 @@
 
 <br>
 
-一套 **语言无关、适配任何程序** 的工程执行标准——分层、每个业务对象一个类、组合非继承、约定胜于配置,让系统 **越改越简单**。
+一套语言无关、适配任何程序的工程执行标准——分层、每个业务对象一个类、组合非继承、约定胜于配置,让系统越改越简单。
 
 <br>
 
-[![READ THE SPEC](https://img.shields.io/badge/READ-THE%20SPEC-d4a373?style=for-the-badge)](oosp.html)
+[![阅读规范](https://img.shields.io/badge/阅读-规范-d4a373?style=for-the-badge)](oosp.html)
 &nbsp;
-[![AI VERSION](https://img.shields.io/badge/AI%20VERSION-oosp.md-6d8bb1?style=for-the-badge)](oosp.md)
+[![AI 版本](https://img.shields.io/badge/AI版本-oosp.md-6d8bb1?style=for-the-badge)](oosp.md)
 &nbsp;
-[![REFERENCE LIBRARY](https://img.shields.io/badge/REFERENCE-LIBRARY-6da66d?style=for-the-badge)](references/index.html)
+[![参考文档库](https://img.shields.io/badge/参考-文档库-6da66d?style=for-the-badge)](references/index.html)
 
 </div>
 
@@ -38,7 +37,7 @@
 
 ## 这是什么
 
-**OOSP**(Object-Oriented Software Practice)是一套语言无关的工程执行标准。它不绑定语言或框架,只规定目标状态与做法,适配后端、前端、命令行与服务。
+OOSP(Object-Oriented Software Practice)是一套语言无关的工程执行标准。它不绑定语言或框架,只规定目标状态与做法,适配后端、前端、命令行与服务。
 
 它有两份形态,各司其职:
 
@@ -50,12 +49,6 @@
 > 内容太多,AI 反而不遵守。所以人看的版本求全、求美,AI 看的版本求短、求准。
 
 ## 核心理念
-
-<div align="center">
-
-<img src="assets/oosp-layers.svg" alt="OOSP 分层架构" width="680">
-
-</div>
 
 - **分层**:Web / App / Service 同层(入口),都向下调用 **API**;API → Business → DataAccess;Common 放工具函数,供所有层调用。
 - **每个业务对象一个类**,禁止一个类管多个对象。

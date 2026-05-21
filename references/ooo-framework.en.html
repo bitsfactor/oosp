@@ -1,0 +1,109 @@
+<!DOCTYPE html>
+<html lang="zh-CN"><head><meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>The OOO Framework</title><style>
+:root{
+  --bg:#0f1216;--bg-2:#131720;--surface:#181d27;--surface-2:#1e2430;
+  --border:rgba(240,246,252,0.07);--border-strong:rgba(240,246,252,0.16);
+  --text:#e8edf3;--dim:#9aa4af;--soft:#6e7681;
+  --rule:#d4a373;--rule-line:rgba(212,163,115,0.28);--rule-bg:rgba(212,163,115,0.07);
+  --warn:#c97a6d;--ok:#6da66d;--info:#6d8bb1;
+  --sans:-apple-system,BlinkMacSystemFont,"PingFang SC","Microsoft YaHei UI","Noto Sans CJK SC",system-ui,sans-serif;
+  --mono:"JetBrains Mono","SF Mono",Menlo,Consolas,monospace;
+  --serif:"PT Serif","Source Han Serif SC","Songti SC",Georgia,serif;
+}
+*{box-sizing:border-box;}
+html,body{margin:0;padding:0;}
+html{scroll-behavior:smooth;}
+body{background:var(--bg);color:var(--text);font-family:var(--sans);font-size:16px;line-height:1.78;-webkit-font-smoothing:antialiased;}
+.wrap{max-width:880px;margin:0 auto;padding:0 32px;}
+a{color:inherit;}
+.hero{padding:92px 0 56px;border-bottom:1px solid var(--border);}
+.eyebrow{font-family:var(--mono);font-size:11px;letter-spacing:.24em;text-transform:uppercase;color:var(--rule);margin-bottom:22px;}
+.hero h1{font-family:var(--serif);font-weight:700;font-size:clamp(36px,5.6vw,56px);line-height:1.12;margin:0 0 18px;letter-spacing:-.012em;}
+.hero .sub{font-family:var(--serif);font-style:italic;font-size:19px;color:var(--dim);margin:0 0 32px;}
+.meta{display:flex;gap:24px;flex-wrap:wrap;font-family:var(--mono);font-size:11px;letter-spacing:.05em;color:var(--soft);padding-top:18px;border-top:1px solid var(--border);}
+.meta strong{color:var(--text);font-weight:600;}
+.back{display:inline-block;margin:26px 0 0;font-family:var(--mono);font-size:11px;letter-spacing:.1em;color:var(--soft);text-decoration:none;}
+.back:hover{color:var(--rule);}
+.sec{padding:50px 0;border-top:1px solid var(--border);}
+.sec .num{font-family:var(--mono);font-size:11px;letter-spacing:.2em;text-transform:uppercase;color:var(--rule);margin-bottom:13px;}
+.sec h2{font-family:var(--serif);font-weight:700;font-size:clamp(24px,3.2vw,31px);margin:0 0 10px;letter-spacing:-.01em;}
+.sec p{margin:0 0 14px;color:var(--dim);font-size:15.5px;}
+.sec p strong,.sec p b{color:var(--text);font-weight:600;}
+ul.rules{list-style:none;margin:16px 0 0;padding:0;}
+ul.rules li{position:relative;padding:10px 0 10px 22px;border-bottom:1px solid var(--border);font-size:15px;}
+ul.rules li:last-child{border-bottom:none;}
+ul.rules li::before{content:"";position:absolute;left:2px;top:18px;width:9px;height:1px;background:var(--rule);}
+ul.rules b{color:#fff;font-weight:600;}
+code{font-family:var(--mono);font-size:.86em;background:var(--surface-2);padding:1px 6px;border-radius:4px;color:var(--rule);}
+.cards{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin:22px 0 6px;}
+@media(max-width:620px){.cards{grid-template-columns:1fr;}}
+.card{background:var(--surface);border:1px solid var(--border);border-radius:11px;padding:20px 22px;}
+.card h4{font-family:var(--mono);font-size:11px;letter-spacing:.14em;text-transform:uppercase;margin:0 0 12px;color:var(--dim);}
+.card.a h4{color:var(--warn);} .card.b h4{color:var(--ok);} .card.c h4{color:var(--info);}
+.card p{font-size:13.5px;margin:0;color:var(--dim);}
+.steps{display:flex;gap:10px;margin:24px 0 6px;flex-wrap:wrap;}
+.step{flex:1;min-width:120px;background:var(--surface);border:1px solid var(--border);border-radius:10px;padding:16px 14px;}
+.step .n{font-family:var(--mono);font-size:11px;color:var(--rule);}
+.step .t{font-weight:600;font-size:14px;margin-top:6px;}
+.step .d{font-size:12px;color:var(--soft);margin-top:5px;}
+.quote{margin:28px 0;padding:22px 26px;border-left:2px solid var(--rule);background:var(--rule-bg);font-family:var(--serif);font-style:italic;font-size:18px;color:var(--text);}
+.quote .by{display:block;margin-top:12px;font-family:var(--mono);font-style:normal;font-size:10.5px;letter-spacing:.12em;text-transform:uppercase;color:var(--soft);}
+.stat{display:flex;gap:30px;flex-wrap:wrap;margin:24px 0 6px;}
+.stat .b{font-family:var(--serif);font-size:38px;font-weight:700;color:var(--rule);line-height:1;}
+.stat .l{font-size:12px;color:var(--soft);margin-top:6px;font-family:var(--mono);letter-spacing:.06em;}
+table.kv{width:100%;border-collapse:collapse;margin:20px 0 6px;font-size:14px;}
+table.kv td,table.kv th{border:1px solid var(--border);padding:10px 14px;text-align:left;vertical-align:top;}
+table.kv th{font-family:var(--mono);font-size:11px;letter-spacing:.08em;text-transform:uppercase;color:var(--rule);font-weight:600;}
+table.kv td:first-child{font-family:var(--mono);font-size:12.5px;color:var(--text);white-space:nowrap;}
+table.kv td{color:var(--dim);}
+.fig{margin:24px 0 6px;padding:26px 22px 14px;background:var(--surface);border:1px solid var(--border);border-radius:12px;}
+.fig svg{display:block;width:100%;height:auto;}
+.cap{font-family:var(--mono);font-size:10.5px;letter-spacing:.14em;text-transform:uppercase;color:var(--soft);text-align:center;margin-top:14px;}
+.tie{margin:22px 0 6px;padding:18px 22px;border:1px dashed var(--rule-line);border-radius:10px;background:var(--rule-bg);font-size:14px;color:var(--dim);}
+.tie b{color:var(--rule);}
+footer{padding:54px 0 84px;border-top:1px solid var(--border);text-align:center;color:var(--soft);font-family:var(--mono);font-size:11px;letter-spacing:.12em;}
+.idx{margin:30px 0 0;}
+.idx h3{font-family:var(--mono);font-size:11px;letter-spacing:.2em;text-transform:uppercase;color:var(--rule);margin:34px 0 14px;}
+.idx .row{display:block;text-decoration:none;border:1px solid var(--border);border-radius:11px;padding:18px 22px;margin-bottom:10px;background:var(--surface);transition:border-color .15s;}
+.idx .row:hover{border-color:var(--rule-line);}
+.idx .row .t{font-family:var(--serif);font-size:18px;color:var(--text);}
+.idx .row .s{font-size:13px;color:var(--soft);margin-top:4px;}
+.idx .row .src{font-family:var(--mono);font-size:10px;letter-spacing:.1em;text-transform:uppercase;color:var(--rule);}
+</style></head>
+<body><div class="wrap">
+<header class="hero">
+<div class="eyebrow">OOSP · FRAMEWORK · <a href="ooo-framework.html">中文</a></div>
+<h1>The OOO Framework</h1>
+<p class="sub">Everything is an object, every object is data — the programming core of OOSP, with layering and testing conventions.</p>
+<div class="meta"><span>Source · <strong>docs/ooo-*.md</strong></span><span>Scope · <strong>OOSP own</strong></span></div>
+<a class="back" href="index.en.html">&larr; Back to reference index</a>
+</header>
+<section class="sec"><div class="num">CORE</div><h2>Three sentences</h2><p>OOO is the programming core of OOSP: <b>everything is an object, every object is data, the object is the smallest unit of code organization.</b></p><ul class="rules"><li>Logic and data separated: data lives in objects, logic in <b>stateless</b> classes.</li><li>Composition over inheritance: no inheritance, reuse via composition + DI.</li></ul></section><section class="sec"><div class="num">STRUCTURE</div><h2>Layering</h2><div class="fig"><svg viewBox="0 0 760 330" xmlns="http://www.w3.org/2000/svg" font-family="-apple-system,sans-serif">
+<text x="280" y="24" text-anchor="middle" fill="#6e7681" font-size="11" font-family="monospace">same tier · entry / caller</text>
+<rect x="40" y="38" width="150" height="48" rx="9" fill="#1e2430" stroke="rgba(240,246,252,0.16)"/>
+<rect x="205" y="38" width="150" height="48" rx="9" fill="#1e2430" stroke="rgba(240,246,252,0.16)"/>
+<rect x="370" y="38" width="150" height="48" rx="9" fill="#1e2430" stroke="rgba(240,246,252,0.16)"/>
+<text x="115" y="67" text-anchor="middle" fill="#e8edf3" font-size="14" font-weight="600">Web</text>
+<text x="280" y="67" text-anchor="middle" fill="#e8edf3" font-size="14" font-weight="600">App</text>
+<text x="445" y="67" text-anchor="middle" fill="#e8edf3" font-size="14" font-weight="600">Service</text>
+<g stroke="#d4a373" stroke-width="1.4" fill="none" opacity="0.85">
+<path d="M115 88 L235 150"/><path d="M280 88 L280 150"/><path d="M445 88 L325 150"/>
+<path d="M228 144 L238 152 L232 141"/><path d="M275 144 L280 153 L285 144"/><path d="M327 141 L321 152 L332 144"/></g>
+<rect x="190" y="152" width="220" height="52" rx="9" fill="#1e2430" stroke="#d4a373" stroke-opacity="0.65"/>
+<text x="300" y="176" text-anchor="middle" fill="#d4a373" font-size="16" font-weight="700">API</text>
+<text x="300" y="194" text-anchor="middle" fill="#6e7681" font-size="10" font-family="monospace">unified interface · usually HTTP</text>
+<rect x="190" y="228" width="220" height="42" rx="9" fill="#1e2430" stroke="rgba(240,246,252,0.16)"/>
+<rect x="190" y="286" width="220" height="42" rx="9" fill="#1e2430" stroke="rgba(240,246,252,0.16)"/>
+<text x="300" y="254" text-anchor="middle" fill="#e8edf3" font-size="14" font-weight="600">Business</text>
+<text x="300" y="312" text-anchor="middle" fill="#e8edf3" font-size="14" font-weight="600">DataAccess</text>
+<g stroke="#d4a373" stroke-width="1.4" fill="none" opacity="0.85">
+<path d="M300 204 L300 226"/><path d="M295 218 L300 227 L305 218"/>
+<path d="M300 270 L300 284"/><path d="M295 277 L300 286 L305 277"/></g>
+<rect x="600" y="152" width="130" height="176" rx="9" fill="#181d27" stroke="rgba(240,246,252,0.16)"/>
+<text x="665" y="234" text-anchor="middle" fill="#e8edf3" font-size="14" font-weight="600">Common</text>
+<text x="665" y="256" text-anchor="middle" fill="#6e7681" font-size="9.5" font-family="monospace">utility functions</text>
+<text x="665" y="272" text-anchor="middle" fill="#6e7681" font-size="9.5" font-family="monospace">called by all layers</text></svg><div class="cap">Layering and top-down calls</div></div><ul class="rules"><li>Web / App / Service share one tier and call down into API.</li><li>API organizes business calls, public methods only, uniform return, 100% tested.</li><li>API → Business → DataAccess; Common holds utility functions for all layers.</li><li>One class per business object; only data entities (model) are instantiable and stateful.</li></ul></section><section class="sec"><div class="num">TESTING</div><h2>Convention over configuration</h2><ul class="rules"><li>Each class maps to a same-namespace test file under <code>unit/</code>.</li><li>Test functions share the name of the function under test; a <code>test</code> entry calls them all.</li><li>API layer covered 100%, normal and error paths.</li></ul></section>
+<footer>Reference · OOSP knowledge base · <a href="index.en.html" style="color:var(--rule);text-decoration:none">index</a></footer>
+</div></body></html>

@@ -1,0 +1,447 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>OOSP Engineering Standard</title>
+<style>
+:root{
+  --bg:#0f1216; --bg-2:#131720; --surface:#181d27; --surface-2:#1e2430;
+  --border:rgba(240,246,252,0.07); --border-strong:rgba(240,246,252,0.16);
+  --text:#e8edf3; --dim:#9aa4af; --soft:#6e7681;
+  --rule:#d4a373; --rule-line:rgba(212,163,115,0.28); --rule-bg:rgba(212,163,115,0.07);
+  --warn:#c97a6d; --ok:#6da66d; --info:#6d8bb1;
+  --sans:-apple-system,BlinkMacSystemFont,"Segoe UI","Noto Sans",system-ui,sans-serif;
+  --mono:"JetBrains Mono","SF Mono",Menlo,Consolas,monospace;
+  --serif:"PT Serif",Georgia,serif;
+}
+*{box-sizing:border-box;}
+html,body{margin:0;padding:0;}
+html{scroll-behavior:smooth;}
+body{background:var(--bg);color:var(--text);font-family:var(--sans);font-size:16px;line-height:1.7;-webkit-font-smoothing:antialiased;}
+.wrap{max-width:860px;margin:0 auto;padding:0 32px;}
+a{color:inherit;}
+.hero{padding:96px 0 60px;border-bottom:1px solid var(--border);}
+.eyebrow{font-family:var(--mono);font-size:11px;letter-spacing:.22em;text-transform:uppercase;color:var(--rule);margin-bottom:22px;}
+.hero h1{font-family:var(--serif);font-weight:700;font-size:clamp(40px,6.4vw,62px);line-height:1.1;margin:0 0 18px;letter-spacing:-.012em;}
+.hero .sub{font-family:var(--serif);font-style:italic;font-size:19px;color:var(--dim);margin:0 0 34px;}
+.meta{display:flex;gap:26px;flex-wrap:wrap;font-family:var(--mono);font-size:11px;letter-spacing:.06em;color:var(--soft);padding-top:18px;border-top:1px solid var(--border);}
+.meta strong{color:var(--text);font-weight:600;}
+.preamble{margin:34px 0 0;padding:26px 30px;background:var(--rule-bg);border:1px solid var(--rule-line);border-radius:10px;font-size:14.5px;color:var(--dim);}
+.preamble b{color:var(--text);font-weight:600;}
+.toc{margin:40px 0 0;padding:30px 34px;background:var(--surface);border:1px solid var(--border);border-radius:10px;}
+.toc h3{font-family:var(--mono);font-size:11px;letter-spacing:.22em;text-transform:uppercase;color:var(--rule);margin:0 0 20px;}
+.toc ol{list-style:none;margin:0;padding:0;columns:2;column-gap:40px;}
+@media(max-width:640px){.toc ol{columns:1;}}
+.toc li{padding:5px 0;font-size:14px;break-inside:avoid;}
+.toc .tn{display:inline-block;width:30px;font-family:var(--mono);font-size:11px;color:var(--rule);}
+.toc a{text-decoration:none;border-bottom:1px dotted transparent;}
+.toc a:hover{border-bottom-color:var(--rule);color:var(--rule);}
+.sec{padding:56px 0;border-top:1px solid var(--border);}
+.sec .num{font-family:var(--mono);font-size:11px;letter-spacing:.2em;text-transform:uppercase;color:var(--rule);margin-bottom:14px;}
+.sec h2{font-family:var(--serif);font-weight:700;font-size:clamp(26px,3.4vw,34px);margin:0 0 8px;letter-spacing:-.01em;}
+.sec .lead{color:var(--dim);font-size:15px;margin:0 0 22px;}
+ul.rules{list-style:none;margin:18px 0 0;padding:0;}
+ul.rules li{position:relative;padding:11px 0 11px 24px;border-bottom:1px solid var(--border);font-size:15px;color:var(--text);}
+ul.rules li:last-child{border-bottom:none;}
+ul.rules li::before{content:"";position:absolute;left:2px;top:19px;width:9px;height:1px;background:var(--rule);}
+ul.rules b{color:#fff;font-weight:600;}
+ul.rules .no{color:var(--warn);font-weight:600;}
+code,.mono{font-family:var(--mono);font-size:.86em;background:var(--surface-2);padding:1px 6px;border-radius:4px;color:var(--rule);}
+.fig{margin:26px 0 6px;padding:30px 26px 18px;background:var(--surface);border:1px solid var(--border);border-radius:12px;}
+.fig svg{display:block;width:100%;height:auto;}
+.cap{font-family:var(--mono);font-size:10.5px;letter-spacing:.14em;text-transform:uppercase;color:var(--soft);text-align:center;margin-top:16px;}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:18px;margin:22px 0 0;}
+@media(max-width:640px){.two{grid-template-columns:1fr;}}
+.col{background:var(--surface);border:1px solid var(--border);border-radius:10px;padding:20px 22px;}
+.col h4{font-family:var(--mono);font-size:11px;letter-spacing:.14em;text-transform:uppercase;margin:0 0 14px;}
+.col.human h4{color:var(--info);} .col.ai h4{color:var(--ok);}
+.col ul{list-style:none;margin:0;padding:0;} .col li{padding:6px 0;font-size:14px;color:var(--dim);border-bottom:1px solid var(--border);}
+.col li:last-child{border-bottom:none;}
+pre{background:var(--bg-2);border:1px solid var(--border);border-radius:10px;padding:18px 20px;overflow-x:auto;font-family:var(--mono);font-size:12.5px;line-height:1.7;color:var(--dim);}
+footer{padding:60px 0 90px;border-top:1px solid var(--border);text-align:center;color:var(--soft);font-family:var(--mono);font-size:11px;letter-spacing:.12em;}
+footer .big{font-family:var(--serif);font-style:italic;font-size:18px;color:var(--dim);letter-spacing:0;margin-bottom:18px;line-height:1.6;}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <header class="hero">
+    <div class="eyebrow">OOSP · OBJECT-ORIENTED SOFTWARE PRACTICE · <a href="oosp.html">简体中文</a></div>
+    <h1>OOSP Engineering Standard</h1>
+    <p class="sub">A language-agnostic standard for any program — convention over configuration, so the system gets simpler as it grows.</p>
+    <div class="meta">
+      <span>STATUS · <strong>NORMATIVE</strong></span>
+      <span>SCOPE · <strong>any program</strong></span>
+      <span>SECTIONS · <strong>16</strong></span>
+      <span>USE · <strong>reference from CLAUDE.md to enforce</strong></span>
+    </div>
+    <div class="preamble">
+      <b>MUST</b> = mandatory; <b>SHOULD</b> = default, justify deviations in the change notes.<br>
+      The hooks in Section 14 are the real enforcement point: after reading them the AI must check whether the project has them wired up and prompt the user to install any missing ones — do not skip.
+    </div>
+  </header>
+
+  <nav class="toc">
+    <h3>Contents</h3>
+    <ol>
+      <li><span class="tn">00</span><a href="#s0">Every task</a></li>
+      <li><span class="tn">01</span><a href="#s1">Core principles</a></li>
+      <li><span class="tn">02</span><a href="#s2">Layering</a></li>
+      <li><span class="tn">03</span><a href="#s3">Object orientation</a></li>
+      <li><span class="tn">04</span><a href="#s4">Functions &amp; assertions</a></li>
+      <li><span class="tn">05</span><a href="#s5">Interface contracts</a></li>
+      <li><span class="tn">06</span><a href="#s6">Data evolution</a></li>
+      <li><span class="tn">07</span><a href="#s7">Config &amp; runtime</a></li>
+      <li><span class="tn">08</span><a href="#s8">Frontend</a></li>
+      <li><span class="tn">09</span><a href="#s9">Testing</a></li>
+      <li><span class="tn">10</span><a href="#s10">Naming &amp; readability</a></li>
+      <li><span class="tn">11</span><a href="#s11">Observability</a></li>
+      <li><span class="tn">12</span><a href="#s12">Human &amp; AI</a></li>
+      <li><span class="tn">13</span><a href="#s13">Legacy refactoring</a></li>
+      <li><span class="tn">14</span><a href="#s14">Enforcement (hooks)</a></li>
+      <li><span class="tn">15</span><a href="#s15">Definition of done</a></li>
+    </ol>
+  </nav>
+
+  <section class="sec" id="s0">
+    <div class="num">00 / WORKFLOW</div>
+    <h2>Every task</h2>
+    <ul class="rules">
+      <li>First decide: which layer, the interface (in/out/errors), the invariants; then write tests; then implement; finally run the Section 15 self-check and <b>actually run the tests</b>.</li>
+      <li>To change legacy code, read Section 13 first: <b>migrate incrementally</b>, never pile onto old code.</li>
+    </ul>
+  </section>
+
+  <section class="sec" id="s1">
+    <div class="num">01 / PHILOSOPHY</div>
+    <h2>Core principles</h2>
+    <ul class="rules">
+      <li>Layering; one class per business object; utility functions in the common layer; <b>composition over inheritance</b>; stateless logic and data-as-objects; write for the reader.</li>
+      <li><b>Convention over configuration</b>: fixed conventions (layering, naming, file paths, test locations) replace configuration and per-case decisions; nothing configurable means nothing to disagree on and no special cases.</li>
+    </ul>
+    <p class="lead">Every requirement adds entropy. Reduce it actively, so the system gets simpler as it grows:</p>
+    <ul class="rules">
+      <li><b>Deletion over addition</b>: first look for what to delete or merge; remove old paths, fields and branches immediately — take pride in a negative diff.</li>
+      <li><b>Reduce one bit of entropy per requirement</b>: migrate the code you touch into the standard structure and delete the old (see Section 13).</li>
+      <li><b>Eliminate special cases</b>: design errors into normal cases (empty list instead of <code>null</code>, sensible defaults) to cut branches — special cases are the main source of entropy.</li>
+      <li><b>One way to do each thing</b>: keep a single standard pattern per kind of task (uniform return, shared template, uniform class definition); if a second appears, converge to one.</li>
+      <li><b>No abstraction that does not pay back its own complexity</b>: a new abstraction must remove more complexity than it adds; do not write code for requirements that do not exist.</li>
+    </ul>
+  </section>
+
+  <section class="sec" id="s2">
+    <div class="num">02 / LAYERS</div>
+    <h2>Layering</h2>
+    <p class="lead">Once the AI knows the layering it rarely gets it wrong. One diagram says it all.</p>
+    <div class="fig">
+      <svg viewBox="0 0 760 360" xmlns="http://www.w3.org/2000/svg" font-family="-apple-system,sans-serif">
+        <text x="290" y="26" text-anchor="middle" fill="#6e7681" font-size="11" font-family="monospace">same tier · entry / caller</text>
+        <rect x="40"  y="40" width="150" height="50" rx="9" fill="#1e2430" stroke="rgba(240,246,252,0.16)"/>
+        <rect x="215" y="40" width="150" height="50" rx="9" fill="#1e2430" stroke="rgba(240,246,252,0.16)"/>
+        <rect x="390" y="40" width="150" height="50" rx="9" fill="#1e2430" stroke="rgba(240,246,252,0.16)"/>
+        <text x="115" y="70" text-anchor="middle" fill="#e8edf3" font-size="15" font-weight="600">Web</text>
+        <text x="290" y="70" text-anchor="middle" fill="#e8edf3" font-size="15" font-weight="600">App</text>
+        <text x="465" y="65" text-anchor="middle" fill="#e8edf3" font-size="15" font-weight="600">Service</text>
+        <text x="465" y="82" text-anchor="middle" fill="#6e7681" font-size="9.5" font-family="monospace">program is itself an API</text>
+        <g stroke="#d4a373" stroke-width="1.4" fill="none" opacity="0.85">
+          <path d="M115 92 L240 156"/>
+          <path d="M290 92 L290 156"/>
+          <path d="M465 92 L340 156"/>
+          <path d="M232 149 L243 158 L237 146"/>
+          <path d="M285 150 L290 159 L295 150"/>
+          <path d="M343 146 L337 158 L348 149"/>
+        </g>
+        <rect x="180" y="160" width="220" height="58" rx="9" fill="#1e2430" stroke="#d4a373" stroke-opacity="0.6"/>
+        <text x="290" y="186" text-anchor="middle" fill="#d4a373" font-size="16" font-weight="600">API</text>
+        <text x="290" y="206" text-anchor="middle" fill="#6e7681" font-size="10.5" font-family="monospace">unified interface · usually HTTP</text>
+        <rect x="180" y="244" width="220" height="46" rx="9" fill="#1e2430" stroke="rgba(240,246,252,0.16)"/>
+        <rect x="180" y="306" width="220" height="46" rx="9" fill="#1e2430" stroke="rgba(240,246,252,0.16)"/>
+        <text x="290" y="272" text-anchor="middle" fill="#e8edf3" font-size="15" font-weight="600">Business</text>
+        <text x="290" y="334" text-anchor="middle" fill="#e8edf3" font-size="15" font-weight="600">DataAccess</text>
+        <g stroke="#d4a373" stroke-width="1.4" fill="none" opacity="0.85">
+          <path d="M290 218 L290 242"/><path d="M285 234 L290 243 L295 234"/>
+          <path d="M290 290 L290 304"/><path d="M285 297 L290 306 L295 297"/>
+        </g>
+        <rect x="600" y="160" width="140" height="192" rx="9" fill="#181d27" stroke="rgba(240,246,252,0.16)"/>
+        <text x="670" y="240" text-anchor="middle" fill="#e8edf3" font-size="15" font-weight="600">Common</text>
+        <text x="670" y="264" text-anchor="middle" fill="#6e7681" font-size="10" font-family="monospace">utility functions</text>
+        <text x="670" y="280" text-anchor="middle" fill="#6e7681" font-size="10" font-family="monospace">non-business</text>
+        <text x="670" y="296" text-anchor="middle" fill="#6e7681" font-size="10" font-family="monospace">called by all layers</text>
+      </svg>
+      <div class="cap">Web / App / Service on one tier, all call API (HTTP-API when split) · top-down, no reverse / cross-layer / cycle</div>
+    </div>
+    <ul class="rules">
+      <li><b>Web / App / Service sit on one tier</b> (entry points, callers) and all call down into <code>API</code>; <code>API → Business → DataAccess</code>; <code>Common</code> holds utility functions (non-business, e.g. DB connections), callable by every layer.</li>
+      <li><code>Service</code> means the program itself is an API program exposed to others; the <code>API</code> layer is the unified interface that organizes business calls, <b>usually exposed over HTTP</b> — with a separated frontend/backend the backend provides the <code>HTTP-API</code> for the Web/App frontends.</li>
+      <li>Calls go top-down; <span class="no">no</span> reverse, <span class="no">no</span> cross-layer, <span class="no">no</span> cycles.</li>
+      <li><b>One class per business object</b> (<code>userBusiness</code>, <code>orderBusiness</code>); never let one class manage several objects; cross-object use cases are orchestrated in the <code>API</code> layer.</li>
+      <li>Data lives in objects (the <code>model</code> layer — instantiable, stateful); every other layer is <b>stateless static classes</b>.</li>
+      <li>Naming: <code>project.layer.className</code>, layer suffixes <code>Web/App/Service/Api/Business/DataAccess</code>, data entities use <code>Info</code>; file paths mirror namespaces.</li>
+      <li>API exposes public methods only and returns a uniform shape (<code>success/data/error</code>); every public method must have a test.</li>
+    </ul>
+  </section>
+
+  <section class="sec" id="s3">
+    <div class="num">03 / OOP</div>
+    <h2>Object orientation</h2>
+    <ul class="rules">
+      <li><span class="no">No inheritance</span>; reuse via <b>composition + dependency injection</b>.</li>
+      <li>Dependencies must be declared explicitly in the class; never grab globals or singletons inside a method body.</li>
+    </ul>
+  </section>
+
+  <section class="sec" id="s4">
+    <div class="num">04 / FUNCTIONS</div>
+    <h2>Functions &amp; assertions</h2>
+    <ul class="rules">
+      <li>Output depends only on parameters; time, randomness, current user, environment, globals and IO <b>must be passed in</b>.</li>
+      <li>Separate pure computation from side effects; a given state has a single mutation entry point.</li>
+      <li>Function size, duplication and recursion are <b>unconstrained</b>: if the structure is right and it reads clearly, do not refactor for these.</li>
+      <li>Encode key assumptions and invariants as assertions in the code.</li>
+      <li>All errors must be handled; prefer redefining errors into normal cases (empty list instead of <code>null</code>); design twice before settling an important design.</li>
+    </ul>
+  </section>
+
+  <section class="sec" id="s5">
+    <div class="num">05 / CONTRACT</div>
+    <h2>Interface contracts</h2>
+    <div class="fig">
+      <svg viewBox="0 0 760 180" xmlns="http://www.w3.org/2000/svg" font-family="-apple-system,sans-serif">
+        <rect x="40" y="34" width="320" height="112" rx="10" fill="#1e2430" stroke="#6d8bb1" stroke-opacity="0.5"/>
+        <text x="200" y="62" text-anchor="middle" fill="#6d8bb1" font-size="13" font-weight="600" font-family="monospace">DESIRED · what you want</text>
+        <text x="200" y="92" text-anchor="middle" fill="#9aa4af" font-size="12.5">caller writes, describes final state</text>
+        <text x="200" y="118" text-anchor="middle" fill="#6e7681" font-size="11" font-family="monospace">declarative, not steps</text>
+        <rect x="400" y="34" width="320" height="112" rx="10" fill="#1e2430" stroke="#6da66d" stroke-opacity="0.5"/>
+        <text x="560" y="62" text-anchor="middle" fill="#6da66d" font-size="13" font-weight="600" font-family="monospace">ACTUAL · how it is</text>
+        <text x="560" y="92" text-anchor="middle" fill="#9aa4af" font-size="12.5">system writes, conditions reflect reality</text>
+        <text x="560" y="118" text-anchor="middle" fill="#6e7681" font-size="11" font-family="monospace">type/status/reason/time</text>
+        <line x1="362" y1="90" x2="398" y2="90" stroke="rgba(240,246,252,0.16)" stroke-width="1.4" stroke-dasharray="4 4"/>
+      </svg>
+      <div class="cap">spec / status separation · what you want vs how it is, stored and transmitted separately</div>
+    </div>
+    <ul class="rules">
+      <li>State <b>input, output, errors</b> explicitly; mark fields <code>required/optional</code>; errors are a return value — <span class="no">never swallow</span> them or silently return null.</li>
+      <li>Declarative: describe the desired final state, not the steps; what-you-want (caller writes) and how-it-is (system writes) are separate.</li>
+      <li>State via a conditions list (<code>type/status/reason/time</code>), not a single enum; collections use lists with a <code>name</code> field, not maps where the key is data.</li>
+      <li>Concurrency via an optimistic version (read version → change → write with version, retry on conflict); the version is opaque to the client.</li>
+      <li>Use string enums, not integers or booleans; no floats in contracts.</li>
+      <li>Side-effecting interfaces must be <b>idempotent</b>; charge-like operations accept an idempotency key; retries use exponential backoff with jitter.</li>
+      <li>Evolve add-first, deprecate-second, drop-last; <span class="no">never</span> add and remove fields in one change.</li>
+    </ul>
+  </section>
+
+  <section class="sec" id="s6">
+    <div class="num">06 / EVOLUTION</div>
+    <h2>Data evolution</h2>
+    <div class="fig">
+      <svg viewBox="0 0 760 150" xmlns="http://www.w3.org/2000/svg" font-family="-apple-system,sans-serif">
+        <line x1="60" y1="60" x2="700" y2="60" stroke="rgba(240,246,252,0.16)" stroke-width="2"/>
+        <g>
+          <circle cx="120" cy="60" r="9" fill="#d4a373"/>
+          <circle cx="310" cy="60" r="9" fill="#d4a373"/>
+          <circle cx="500" cy="60" r="9" fill="#d4a373"/>
+          <circle cx="680" cy="60" r="9" fill="#d4a373"/>
+        </g>
+        <g font-family="monospace" font-size="11" fill="#d4a373" text-anchor="middle">
+          <text x="120" y="36">01</text><text x="310" y="36">02</text><text x="500" y="36">03</text><text x="680" y="36">04</text>
+        </g>
+        <g font-size="13" fill="#e8edf3" text-anchor="middle" font-weight="600">
+          <text x="120" y="92">dual-write</text><text x="310" y="92">read+compare</text><text x="500" y="92">switch write</text><text x="680" y="92">drop old</text>
+        </g>
+        <text x="380" y="128" text-anchor="middle" fill="#6e7681" font-size="11" font-family="monospace">never switch reads &amp; writes in one deploy · every step reversible</text>
+      </svg>
+      <div class="cap">Four-phase online migration</div>
+    </div>
+    <ul class="rules">
+      <li>Add a column before dropping the old one, <span class="no">never rename in place</span>; never switch reads and writes in the same deploy.</li>
+      <li>Migrations are idempotent (<code>ALTER</code> with <code>IF [NOT] EXISTS</code>, <code>UPDATE</code> with a skip condition) and must have a rollback script; data-losing rollbacks need approval.</li>
+      <li>Never reuse a shipped field name for a new meaning; during dual-write, compare automatically and alert on mismatch.</li>
+    </ul>
+  </section>
+
+  <section class="sec" id="s7">
+    <div class="num">07 / CONFIG &amp; RUNTIME</div>
+    <h2>Config &amp; runtime</h2>
+    <ul class="rules">
+      <li>Config comes from environment variables, <span class="no">never hard-coded</span>; backing services (DB, cache, queue) are replaceable attached resources injected via config.</li>
+      <li>Separate build, release, run; processes are stateless and disposable; logs go to stdout; fast startup, graceful shutdown.</li>
+    </ul>
+  </section>
+
+  <section class="sec" id="s8">
+    <div class="num">08 / FRONTEND</div>
+    <h2>Frontend</h2>
+    <p class="lead">The frontend (Web/App) only calls API, never Business/DataAccess directly. How to split components, styles, templates.</p>
+    <div class="fig">
+      <svg viewBox="0 0 760 230" xmlns="http://www.w3.org/2000/svg" font-family="-apple-system,sans-serif">
+        <rect x="40" y="40" width="430" height="160" rx="12" fill="#15191f" stroke="#6da66d" stroke-opacity="0.55"/>
+        <text x="60" y="68" fill="#6da66d" font-size="12" font-weight="600" font-family="monospace">CONTAINER</text>
+        <text x="60" y="88" fill="#6e7681" font-size="10.5" font-family="monospace">fetch data · hold state</text>
+        <rect x="70" y="104" width="370" height="78" rx="9" fill="#1e2430" stroke="#6d8bb1" stroke-opacity="0.55"/>
+        <text x="255" y="134" text-anchor="middle" fill="#6d8bb1" font-size="12" font-weight="600" font-family="monospace">PRESENTATIONAL</text>
+        <text x="255" y="158" text-anchor="middle" fill="#9aa4af" font-size="11.5">renders from props only · same props same render</text>
+        <text x="630" y="58" text-anchor="middle" fill="#d4a373" font-size="11" font-family="monospace">API</text>
+        <rect x="560" y="70" width="140" height="44" rx="8" fill="#1e2430" stroke="#d4a373" stroke-opacity="0.45"/>
+        <text x="630" y="97" text-anchor="middle" fill="#9aa4af" font-size="11">data</text>
+        <path d="M560 92 L474 92" stroke="#d4a373" stroke-width="1.4" fill="none"/>
+        <path d="M482 88 L474 92 L482 96" stroke="#d4a373" stroke-width="1.4" fill="none"/>
+        <text x="255" y="216" text-anchor="middle" fill="#6e7681" font-size="10.5" font-family="monospace">props flow down · changes raised via callbacks · unidirectional</text>
+      </svg>
+      <div class="cap">Splitting components · container fetches data, presentational renders from props</div>
+    </div>
+    <ul class="rules">
+      <li><span class="no">No SPA</span> (single-page app); pages are driven by the backend <code>HTTP-API</code>.</li>
+      <li><b>Pages and components must use a shared template</b> (a common base layout), not one-off each.</li>
+      <li><b>Splitting components:</b> one component does one thing; presentational components render from props only, container components fetch data and hold state — keep them separate; data is fetched in the container, via API only.</li>
+      <li>Split by responsibility (split when it contains "and"), not by line count or duplication; local state stays in the component, shared state lifts up; unidirectional data flow, changes raised via callbacks; props declared with type and required/optional.</li>
+      <li>Compose first, pass variable parts via slots, <span class="no">no inheritance</span> to extend components; side effects in effects; one-line responsibility plus props example at the top; one file per component, test alongside.</li>
+      <li><b>Splitting styles:</b> <span class="no">no CSS inside pages</span> (no in-page <code>&lt;style&gt;</code> or inline style), styles in component style files; styles follow the component and are scoped, no leaking globally; colors, spacing, font sizes use central tokens, no magic values; separate tokens, layout, theme; class names use block-element-modifier; no <code>!important</code>.</li>
+      <li><b>Splitting templates:</b> templates carry no business logic; variable content via slots; lists use stable keys, not indices.</li>
+    </ul>
+  </section>
+
+  <section class="sec" id="s9">
+    <div class="num">09 / TESTING</div>
+    <h2>Testing</h2>
+    <div class="fig">
+      <svg viewBox="0 0 760 170" xmlns="http://www.w3.org/2000/svg" font-family="-apple-system,sans-serif">
+        <rect x="80"  y="96" width="170" height="44" rx="7" fill="#1e2430" stroke="rgba(240,246,252,0.16)"/>
+        <rect x="295" y="70" width="170" height="70" rx="7" fill="#1e2430" stroke="#d4a373" stroke-opacity="0.35"/>
+        <rect x="510" y="40" width="170" height="100" rx="7" fill="#1e2430" stroke="#d4a373" stroke-opacity="0.6"/>
+        <text x="165" y="123" text-anchor="middle" fill="#9aa4af" font-size="12" font-weight="600">Statement</text>
+        <text x="380" y="110" text-anchor="middle" font-size="12" font-weight="600" fill="#d4a373">Branch</text>
+        <text x="595" y="95" text-anchor="middle" fill="#d4a373" font-size="12" font-weight="600">MC/DC</text>
+        <text x="165" y="160" text-anchor="middle" fill="#6e7681" font-size="10" font-family="monospace">weak</text>
+        <text x="595" y="160" text-anchor="middle" fill="#6e7681" font-size="10" font-family="monospace">strong · align critical modules here</text>
+        <path d="M250 118 L293 100" stroke="#6e7681" stroke-width="1.2" fill="none"/>
+        <path d="M465 92 L508 78" stroke="#6e7681" stroke-width="1.2" fill="none"/>
+      </svg>
+      <div class="cap">Coverage tiers · statement &lt; branch &lt; MC/DC</div>
+    </div>
+    <ul class="rules">
+      <li>Tests ship in the same commit as the code; for a bug fix, write a reproducing test first; tests run in isolation, no network, production, or wall-clock dependency.</li>
+      <li>Encode key invariants as assertions; <b>every public API method covers normal and error paths</b>, Business and Common fully covered; do not cover the happy path only.</li>
+      <li>Coverage tiers: statement &lt; branch &lt; MC/DC, align critical modules to the higher tier; faults (OOM, IO, timeout, network loss) can be injected and are covered; use mutation testing to check the tests themselves.</li>
+      <li>unit convention: each class maps to a same-namespace, same-name test file under <code>unit</code>; test functions share the name of the function under test; each test class has a <code>test</code> entry that calls them all.</li>
+    </ul>
+  </section>
+
+  <section class="sec" id="s10">
+    <div class="num">10 / NAMING</div>
+    <h2>Naming &amp; readability</h2>
+    <ul class="rules">
+      <li>Write for the reader, <span class="no">no abbreviations</span>; numeric variables carry units (<code>timeout_ms</code>); name by decreasing significance (<code>latency_ms_max</code>); callbacks last, nouns not present participles.</li>
+      <li>Comments explain why only; each module and class has a one-line responsibility plus a usage example at the top, kept in sync with changes; <span class="no">no emoji</span>; lead with the conclusion, then expand, no repeated summary.</li>
+    </ul>
+  </section>
+
+  <section class="sec" id="s11">
+    <div class="num">11 / OBSERVABILITY</div>
+    <h2>Observability</h2>
+    <ul class="rules">
+      <li>Every important state change records time, actor, old value, new value; every failure is uniquely locatable to a code point; logs, metrics and traces coexist; entities carry a stable unique ID threaded through all three.</li>
+    </ul>
+  </section>
+
+  <section class="sec" id="s12">
+    <div class="num">12 / HUMAN &amp; AI</div>
+    <h2>Human &amp; AI</h2>
+    <div class="two">
+      <div class="col human">
+        <h4>Human · not outsourced</h4>
+        <ul>
+          <li>What to build</li>
+          <li>Layering &amp; responsibilities</li>
+          <li>Interface signatures</li>
+          <li>Invariants</li>
+          <li>The final "does it run" verification</li>
+        </ul>
+      </div>
+      <div class="col ai">
+        <h4>AI does</h4>
+        <ul>
+          <li>Implementation</li>
+          <li>Naming, loop bounds</li>
+          <li>Boilerplate</li>
+          <li>Readability cleanup</li>
+          <li>Concrete test cases</li>
+        </ul>
+      </div>
+    </div>
+    <ul class="rules">
+      <li>AI code counts as done only after a human <b>actually runs it</b>; prefer stable mainstream libraries and verify new ones; start simple, add complexity only when measured to help; give the AI high-signal context (interfaces, signatures, relevant snippets — not the whole repo).</li>
+    </ul>
+  </section>
+
+  <section class="sec" id="s13">
+    <div class="num">13 / LEGACY</div>
+    <h2>Legacy refactoring</h2>
+    <p class="lead">Whatever slice a new requirement touches, strangle-migrate that slice into the standard structure.</p>
+    <div class="fig">
+      <svg viewBox="0 0 760 180" xmlns="http://www.w3.org/2000/svg" font-family="-apple-system,sans-serif">
+        <rect x="40" y="40" width="200" height="100" rx="10" fill="#1a1411" stroke="#c97a6d" stroke-opacity="0.45"/>
+        <text x="140" y="34" text-anchor="middle" fill="#c97a6d" font-size="11" font-family="monospace">legacy</text>
+        <rect x="520" y="40" width="200" height="100" rx="10" fill="#141a16" stroke="#6da66d" stroke-opacity="0.5"/>
+        <text x="620" y="34" text-anchor="middle" fill="#6da66d" font-size="11" font-family="monospace">OOSP structure</text>
+        <g font-family="monospace" font-size="10.5" fill="#9aa4af" text-anchor="middle">
+          <text x="380" y="58">1 scope the slice you touch</text>
+          <text x="380" y="82">2 extract + add tests, behavior same</text>
+          <text x="380" y="106">3 point callers at new structure</text>
+          <text x="380" y="130">4 build the feature + drop old</text>
+        </g>
+        <path d="M242 90 L330 90" stroke="#6e7681" stroke-width="1.2" fill="none" stroke-dasharray="4 4"/>
+        <path d="M430 90 L518 90" stroke="#6da66d" stroke-width="1.4" fill="none"/>
+        <path d="M510 86 L518 90 L510 94" stroke="#6da66d" stroke-width="1.4" fill="none"/>
+      </svg>
+      <div class="cap">One slice at a time · equivalence before features · every step reversible</div>
+    </div>
+    <ul class="rules">
+      <li>When a new requirement touches a slice, first migrate that slice into the standard structure, then change it there; <span class="no">never</span> append business logic to a non-conforming file; migrate only the slice you must touch, leave the rest.</li>
+      <li>Migration steps: first add tests covering current behavior and keep behavior unchanged; then point callers at the new structure and confirm equivalence; finally implement the new requirement and delete the old.</li>
+      <li>One slice at a time, equivalence before adding the requirement, each step reversible; split a big slice across requirements; a read-only change need not migrate, but record the debt and its location in the change notes.</li>
+    </ul>
+  </section>
+
+  <section class="sec" id="s14">
+    <div class="num">14 / ENFORCEMENT</div>
+    <h2>Enforcement (hooks)</h2>
+    <p class="lead">This is where the standard is truly enforced, not relying on human or AI goodwill.</p>
+    <ul class="rules">
+      <li>Wire into a pre-commit hook plus CI: forbid reading time/randomness inside functions, forbid empty catch, abbreviation check, unit check, emoji check, migration idempotency, all tests pass, public-API coverage met.</li>
+    </ul>
+    <pre>read time/random  grep -rnE '(Date\.now|new Date\(\)|Math\.random|time\.time\(|currentTimeMillis)' src/
+empty catch       grep -rnzE 'catch[^{]*\{\s*\}' src/
+migration idem    grep -rnE '^(ALTER|CREATE)' migrations/ | grep -v 'IF NOT EXISTS\|IF EXISTS'
+abbreviations     grep -rnE '\b(req|res|tmp|cfg|usr|ctx|val|tbl|hdr|mgr)\b' src/
+numeric units     grep -rnE '\b(timeout|interval|delay|size|balance)\s*[:=]' src/
+emoji             grep -rnP '[\x{1F000}-\x{1FAFF}\x{2600}-\x{27BF}]' src/</pre>
+    <ul class="rules">
+      <li><b>AI rule:</b> after reading this section the AI must check whether the project has these hooks and tools wired up, prompt the user to install any missing ones with steps, and not claim compliance until they are in place — <span class="no">do not skip</span>.</li>
+    </ul>
+  </section>
+
+  <section class="sec" id="s15">
+    <div class="num">15 / DEFINITION OF DONE</div>
+    <h2>Definition of done</h2>
+    <ul class="rules">
+      <li>Lands in the declared layer, no cross-layer / reverse / cyclic calls; one class per business object; stateless logic, data-as-objects; no inheritance</li>
+      <li>Function output depends only on parameters, no internal time/random/global/IO reads; pure computation separated from side effects</li>
+      <li>Interface in/out/errors explicit; errors are return values, not swallowed; fields required/optional explicit; side-effecting interfaces idempotent</li>
+      <li>Config from environment variables; processes stateless; logs to stdout</li>
+      <li>Frontend: single-responsibility components with container/presentational split, calls API only, props explicit, styles scoped, templates split small</li>
+      <li>Invariants encoded as tests; tests in the same commit as the code; public API methods fully covered; error paths covered</li>
+      <li>No abbreviations, numeric units present, comments explain why, class-top notes updated; no emoji throughout</li>
+      <li>Legacy: the slice touched is migrated into the standard structure with behavior preserved first; no business logic appended to old files</li>
+      <li>Section 14 hooks and tools present, missing ones flagged; tests actually run</li>
+    </ul>
+  </section>
+
+  <footer>
+    <div class="big">Layering, one class per business object, composition over inheritance, stateless logic, write for the reader.<br>Convention over configuration, reduce entropy with every requirement.</div>
+    OOSP Engineering Standard · language-agnostic · 16 sections · reference from CLAUDE.md to enforce
+  </footer>
+
+</div>
+</body>
+</html>

@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="zh-CN"><head><meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>TigerStyle</title><style>
+:root{
+  --bg:#0f1216;--bg-2:#131720;--surface:#181d27;--surface-2:#1e2430;
+  --border:rgba(240,246,252,0.07);--border-strong:rgba(240,246,252,0.16);
+  --text:#e8edf3;--dim:#9aa4af;--soft:#6e7681;
+  --rule:#d4a373;--rule-line:rgba(212,163,115,0.28);--rule-bg:rgba(212,163,115,0.07);
+  --warn:#c97a6d;--ok:#6da66d;--info:#6d8bb1;
+  --sans:-apple-system,BlinkMacSystemFont,"PingFang SC","Microsoft YaHei UI","Noto Sans CJK SC",system-ui,sans-serif;
+  --mono:"JetBrains Mono","SF Mono",Menlo,Consolas,monospace;
+  --serif:"PT Serif","Source Han Serif SC","Songti SC",Georgia,serif;
+}
+*{box-sizing:border-box;}
+html,body{margin:0;padding:0;}
+html{scroll-behavior:smooth;}
+body{background:var(--bg);color:var(--text);font-family:var(--sans);font-size:16px;line-height:1.78;-webkit-font-smoothing:antialiased;}
+.wrap{max-width:880px;margin:0 auto;padding:0 32px;}
+a{color:inherit;}
+.hero{padding:92px 0 56px;border-bottom:1px solid var(--border);}
+.eyebrow{font-family:var(--mono);font-size:11px;letter-spacing:.24em;text-transform:uppercase;color:var(--rule);margin-bottom:22px;}
+.hero h1{font-family:var(--serif);font-weight:700;font-size:clamp(36px,5.6vw,56px);line-height:1.12;margin:0 0 18px;letter-spacing:-.012em;}
+.hero .sub{font-family:var(--serif);font-style:italic;font-size:19px;color:var(--dim);margin:0 0 32px;}
+.meta{display:flex;gap:24px;flex-wrap:wrap;font-family:var(--mono);font-size:11px;letter-spacing:.05em;color:var(--soft);padding-top:18px;border-top:1px solid var(--border);}
+.meta strong{color:var(--text);font-weight:600;}
+.back{display:inline-block;margin:26px 0 0;font-family:var(--mono);font-size:11px;letter-spacing:.1em;color:var(--soft);text-decoration:none;}
+.back:hover{color:var(--rule);}
+.sec{padding:50px 0;border-top:1px solid var(--border);}
+.sec .num{font-family:var(--mono);font-size:11px;letter-spacing:.2em;text-transform:uppercase;color:var(--rule);margin-bottom:13px;}
+.sec h2{font-family:var(--serif);font-weight:700;font-size:clamp(24px,3.2vw,31px);margin:0 0 10px;letter-spacing:-.01em;}
+.sec p{margin:0 0 14px;color:var(--dim);font-size:15.5px;}
+.sec p strong,.sec p b{color:var(--text);font-weight:600;}
+ul.rules{list-style:none;margin:16px 0 0;padding:0;}
+ul.rules li{position:relative;padding:10px 0 10px 22px;border-bottom:1px solid var(--border);font-size:15px;}
+ul.rules li:last-child{border-bottom:none;}
+ul.rules li::before{content:"";position:absolute;left:2px;top:18px;width:9px;height:1px;background:var(--rule);}
+ul.rules b{color:#fff;font-weight:600;}
+code{font-family:var(--mono);font-size:.86em;background:var(--surface-2);padding:1px 6px;border-radius:4px;color:var(--rule);}
+.cards{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin:22px 0 6px;}
+@media(max-width:620px){.cards{grid-template-columns:1fr;}}
+.card{background:var(--surface);border:1px solid var(--border);border-radius:11px;padding:20px 22px;}
+.card h4{font-family:var(--mono);font-size:11px;letter-spacing:.14em;text-transform:uppercase;margin:0 0 12px;color:var(--dim);}
+.card.a h4{color:var(--warn);} .card.b h4{color:var(--ok);} .card.c h4{color:var(--info);}
+.card p{font-size:13.5px;margin:0;color:var(--dim);}
+.steps{display:flex;gap:10px;margin:24px 0 6px;flex-wrap:wrap;}
+.step{flex:1;min-width:120px;background:var(--surface);border:1px solid var(--border);border-radius:10px;padding:16px 14px;}
+.step .n{font-family:var(--mono);font-size:11px;color:var(--rule);}
+.step .t{font-weight:600;font-size:14px;margin-top:6px;}
+.step .d{font-size:12px;color:var(--soft);margin-top:5px;}
+.quote{margin:28px 0;padding:22px 26px;border-left:2px solid var(--rule);background:var(--rule-bg);font-family:var(--serif);font-style:italic;font-size:18px;color:var(--text);}
+.quote .by{display:block;margin-top:12px;font-family:var(--mono);font-style:normal;font-size:10.5px;letter-spacing:.12em;text-transform:uppercase;color:var(--soft);}
+.stat{display:flex;gap:30px;flex-wrap:wrap;margin:24px 0 6px;}
+.stat .b{font-family:var(--serif);font-size:38px;font-weight:700;color:var(--rule);line-height:1;}
+.stat .l{font-size:12px;color:var(--soft);margin-top:6px;font-family:var(--mono);letter-spacing:.06em;}
+table.kv{width:100%;border-collapse:collapse;margin:20px 0 6px;font-size:14px;}
+table.kv td,table.kv th{border:1px solid var(--border);padding:10px 14px;text-align:left;vertical-align:top;}
+table.kv th{font-family:var(--mono);font-size:11px;letter-spacing:.08em;text-transform:uppercase;color:var(--rule);font-weight:600;}
+table.kv td:first-child{font-family:var(--mono);font-size:12.5px;color:var(--text);white-space:nowrap;}
+table.kv td{color:var(--dim);}
+.fig{margin:24px 0 6px;padding:26px 22px 14px;background:var(--surface);border:1px solid var(--border);border-radius:12px;}
+.fig svg{display:block;width:100%;height:auto;}
+.cap{font-family:var(--mono);font-size:10.5px;letter-spacing:.14em;text-transform:uppercase;color:var(--soft);text-align:center;margin-top:14px;}
+.tie{margin:22px 0 6px;padding:18px 22px;border:1px dashed var(--rule-line);border-radius:10px;background:var(--rule-bg);font-size:14px;color:var(--dim);}
+.tie b{color:var(--rule);}
+footer{padding:54px 0 84px;border-top:1px solid var(--border);text-align:center;color:var(--soft);font-family:var(--mono);font-size:11px;letter-spacing:.12em;}
+.idx{margin:30px 0 0;}
+.idx h3{font-family:var(--mono);font-size:11px;letter-spacing:.2em;text-transform:uppercase;color:var(--rule);margin:34px 0 14px;}
+.idx .row{display:block;text-decoration:none;border:1px solid var(--border);border-radius:11px;padding:18px 22px;margin-bottom:10px;background:var(--surface);transition:border-color .15s;}
+.idx .row:hover{border-color:var(--rule-line);}
+.idx .row .t{font-family:var(--serif);font-size:18px;color:var(--text);}
+.idx .row .s{font-size:13px;color:var(--soft);margin-top:4px;}
+.idx .row .src{font-family:var(--mono);font-size:10px;letter-spacing:.1em;text-transform:uppercase;color:var(--rule);}
+</style></head>
+<body><div class="wrap">
+<header class="hero">
+<div class="eyebrow">SOURCE · TIGER_STYLE.md · TIGERBEETLE · <a href="tiger-style.html">中文</a></div>
+<h1>TigerStyle</h1>
+<p class="sub">TigerBeetle's hard contract of engineering culture — making how-we-write-code executable.</p>
+<div class="meta"><span>Source · <strong>TigerBeetle</strong></span><span>Theme · <strong>Assertions / naming</strong></span></div>
+<a class="back" href="index.en.html">&larr; Back to reference index</a>
+</header>
+<section class="sec"><div class="num">01</div><h2>Assertions are mental models written down</h2><ul class="rules"><li>Density &ge; 2 per function.</li><li>Pair across paths: assert before write, assert again after read.</li><li>Assert positive and negative space.</li><li>Split compound asserts so failure pinpoints which one.</li></ul></section><div class="fig"><svg viewBox="0 0 760 80" xmlns="http://www.w3.org/2000/svg"><rect x="40" y="22" width="680" height="36" rx="7" fill="#1e2430" stroke="#c97a6d" stroke-opacity="0.5"/><text x="380" y="45" text-anchor="middle" fill="#c97a6d" font-size="13" font-family="-apple-system,sans-serif">92% of catastrophic failures stem from bad error handling (Yuan et al. OSDI 2014)</text></svg><div class="cap">Why every error must be handled</div></div><section class="sec"><div class="num">02</div><h2>Naming</h2><table class="kv"><tr><th>Rule</th><th>Why</th></tr><tr><td>snake_case</td><td>underscore reads like a space, closest to natural language</td></tr><tr><td>no abbreviations</td><td>abbreviations are not greppable; req = request or require?</td></tr><tr><td>decreasing significance</td><td>latency_ms_max not max_latency_ms, related vars align when sorted</td></tr></table></section><div class="tie">OOSP keeps the <b>assertions</b> and <b>naming (no abbreviations, units)</b>, but drops the 70-line / no-recursion mechanical limits — in the AI era, right structure and readability matter more than line count.</div>
+<footer>Reference · OOSP knowledge base · <a href="index.en.html" style="color:var(--rule);text-decoration:none">index</a></footer>
+</div></body></html>

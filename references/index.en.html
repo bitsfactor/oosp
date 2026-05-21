@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="zh-CN"><head><meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Reference Library</title><style>
+:root{
+  --bg:#0f1216;--bg-2:#131720;--surface:#181d27;--surface-2:#1e2430;
+  --border:rgba(240,246,252,0.07);--border-strong:rgba(240,246,252,0.16);
+  --text:#e8edf3;--dim:#9aa4af;--soft:#6e7681;
+  --rule:#d4a373;--rule-line:rgba(212,163,115,0.28);--rule-bg:rgba(212,163,115,0.07);
+  --warn:#c97a6d;--ok:#6da66d;--info:#6d8bb1;
+  --sans:-apple-system,BlinkMacSystemFont,"PingFang SC","Microsoft YaHei UI","Noto Sans CJK SC",system-ui,sans-serif;
+  --mono:"JetBrains Mono","SF Mono",Menlo,Consolas,monospace;
+  --serif:"PT Serif","Source Han Serif SC","Songti SC",Georgia,serif;
+}
+*{box-sizing:border-box;}
+html,body{margin:0;padding:0;}
+html{scroll-behavior:smooth;}
+body{background:var(--bg);color:var(--text);font-family:var(--sans);font-size:16px;line-height:1.78;-webkit-font-smoothing:antialiased;}
+.wrap{max-width:880px;margin:0 auto;padding:0 32px;}
+a{color:inherit;}
+.hero{padding:92px 0 56px;border-bottom:1px solid var(--border);}
+.eyebrow{font-family:var(--mono);font-size:11px;letter-spacing:.24em;text-transform:uppercase;color:var(--rule);margin-bottom:22px;}
+.hero h1{font-family:var(--serif);font-weight:700;font-size:clamp(36px,5.6vw,56px);line-height:1.12;margin:0 0 18px;letter-spacing:-.012em;}
+.hero .sub{font-family:var(--serif);font-style:italic;font-size:19px;color:var(--dim);margin:0 0 32px;}
+.meta{display:flex;gap:24px;flex-wrap:wrap;font-family:var(--mono);font-size:11px;letter-spacing:.05em;color:var(--soft);padding-top:18px;border-top:1px solid var(--border);}
+.meta strong{color:var(--text);font-weight:600;}
+.back{display:inline-block;margin:26px 0 0;font-family:var(--mono);font-size:11px;letter-spacing:.1em;color:var(--soft);text-decoration:none;}
+.back:hover{color:var(--rule);}
+.sec{padding:50px 0;border-top:1px solid var(--border);}
+.sec .num{font-family:var(--mono);font-size:11px;letter-spacing:.2em;text-transform:uppercase;color:var(--rule);margin-bottom:13px;}
+.sec h2{font-family:var(--serif);font-weight:700;font-size:clamp(24px,3.2vw,31px);margin:0 0 10px;letter-spacing:-.01em;}
+.sec p{margin:0 0 14px;color:var(--dim);font-size:15.5px;}
+.sec p strong,.sec p b{color:var(--text);font-weight:600;}
+ul.rules{list-style:none;margin:16px 0 0;padding:0;}
+ul.rules li{position:relative;padding:10px 0 10px 22px;border-bottom:1px solid var(--border);font-size:15px;}
+ul.rules li:last-child{border-bottom:none;}
+ul.rules li::before{content:"";position:absolute;left:2px;top:18px;width:9px;height:1px;background:var(--rule);}
+ul.rules b{color:#fff;font-weight:600;}
+code{font-family:var(--mono);font-size:.86em;background:var(--surface-2);padding:1px 6px;border-radius:4px;color:var(--rule);}
+.cards{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin:22px 0 6px;}
+@media(max-width:620px){.cards{grid-template-columns:1fr;}}
+.card{background:var(--surface);border:1px solid var(--border);border-radius:11px;padding:20px 22px;}
+.card h4{font-family:var(--mono);font-size:11px;letter-spacing:.14em;text-transform:uppercase;margin:0 0 12px;color:var(--dim);}
+.card.a h4{color:var(--warn);} .card.b h4{color:var(--ok);} .card.c h4{color:var(--info);}
+.card p{font-size:13.5px;margin:0;color:var(--dim);}
+.steps{display:flex;gap:10px;margin:24px 0 6px;flex-wrap:wrap;}
+.step{flex:1;min-width:120px;background:var(--surface);border:1px solid var(--border);border-radius:10px;padding:16px 14px;}
+.step .n{font-family:var(--mono);font-size:11px;color:var(--rule);}
+.step .t{font-weight:600;font-size:14px;margin-top:6px;}
+.step .d{font-size:12px;color:var(--soft);margin-top:5px;}
+.quote{margin:28px 0;padding:22px 26px;border-left:2px solid var(--rule);background:var(--rule-bg);font-family:var(--serif);font-style:italic;font-size:18px;color:var(--text);}
+.quote .by{display:block;margin-top:12px;font-family:var(--mono);font-style:normal;font-size:10.5px;letter-spacing:.12em;text-transform:uppercase;color:var(--soft);}
+.stat{display:flex;gap:30px;flex-wrap:wrap;margin:24px 0 6px;}
+.stat .b{font-family:var(--serif);font-size:38px;font-weight:700;color:var(--rule);line-height:1;}
+.stat .l{font-size:12px;color:var(--soft);margin-top:6px;font-family:var(--mono);letter-spacing:.06em;}
+table.kv{width:100%;border-collapse:collapse;margin:20px 0 6px;font-size:14px;}
+table.kv td,table.kv th{border:1px solid var(--border);padding:10px 14px;text-align:left;vertical-align:top;}
+table.kv th{font-family:var(--mono);font-size:11px;letter-spacing:.08em;text-transform:uppercase;color:var(--rule);font-weight:600;}
+table.kv td:first-child{font-family:var(--mono);font-size:12.5px;color:var(--text);white-space:nowrap;}
+table.kv td{color:var(--dim);}
+.fig{margin:24px 0 6px;padding:26px 22px 14px;background:var(--surface);border:1px solid var(--border);border-radius:12px;}
+.fig svg{display:block;width:100%;height:auto;}
+.cap{font-family:var(--mono);font-size:10.5px;letter-spacing:.14em;text-transform:uppercase;color:var(--soft);text-align:center;margin-top:14px;}
+.tie{margin:22px 0 6px;padding:18px 22px;border:1px dashed var(--rule-line);border-radius:10px;background:var(--rule-bg);font-size:14px;color:var(--dim);}
+.tie b{color:var(--rule);}
+footer{padding:54px 0 84px;border-top:1px solid var(--border);text-align:center;color:var(--soft);font-family:var(--mono);font-size:11px;letter-spacing:.12em;}
+.idx{margin:30px 0 0;}
+.idx h3{font-family:var(--mono);font-size:11px;letter-spacing:.2em;text-transform:uppercase;color:var(--rule);margin:34px 0 14px;}
+.idx .row{display:block;text-decoration:none;border:1px solid var(--border);border-radius:11px;padding:18px 22px;margin-bottom:10px;background:var(--surface);transition:border-color .15s;}
+.idx .row:hover{border-color:var(--rule-line);}
+.idx .row .t{font-family:var(--serif);font-size:18px;color:var(--text);}
+.idx .row .s{font-size:13px;color:var(--soft);margin-top:4px;}
+.idx .row .src{font-family:var(--mono);font-size:10px;letter-spacing:.1em;text-transform:uppercase;color:var(--rule);}
+</style></head>
+<body><div class="wrap">
+<header class="hero">
+<div class="eyebrow">OOSP · REFERENCE · <a href="index.html">中文</a></div>
+<h1>Reference Library</h1>
+<p class="sub">The sources behind the OOSP standard — own framework + industry references, each illustrated.</p>
+<div class="meta"><span>Docs · <strong>16</strong></span><span>Scope · <strong>knowledge base</strong></span></div>
+
+</header>
+<section class="sec"><div class="num">About</div><h2>OOSP Reference Library</h2><p>The sources behind the OOSP standard: on one side our own OOO framework, on the other the industry sources the standard is distilled from, each written up as an illustrated single page. The standard itself is in <code>oosp.en.html</code> / <code>oosp.en.md</code> at the repo root.</p></section><div class="idx"><h3>OOSP own</h3><a class="row" href="ooo-framework.en.html"><span class="src">OOSP own</span><div class="t">The OOO Framework</div><div class="s">OOSP's programming core: layering, composition over inheritance, logic/data separation, testing.</div></a><h3>Source articles · industry references</h3><a class="row" href="a-philosophy-of-software-design.en.html"><span class="src">Ousterhout</span><div class="t">A Philosophy of Software Design</div><div class="s">Three symptoms of complexity, deep vs shallow modules, define errors out of existence.</div></a><a class="row" href="tiger-style.en.html"><span class="src">TigerBeetle</span><div class="t">TigerStyle</div><div class="s">Assertion discipline, control-flow rules, naming.</div></a><a class="row" href="building-effective-agents.en.html"><span class="src">Anthropic</span><div class="t">Building Effective Agents</div><div class="s">Agent complexity gradient, ACI / poka-yoke, start simple.</div></a><a class="row" href="effective-context-engineering.en.html"><span class="src">Anthropic</span><div class="t">Effective Context Engineering</div><div class="s">Smallest high-signal set, context rot, JIT retrieval / compaction / notes / sub-agents.</div></a><a class="row" href="painless-functional-specs.en.html"><span class="src">Joel Spolsky</span><div class="t">Painless Functional Specifications</div><div class="s">A spec is a tool that forces design early.</div></a><a class="row" href="twelve-factor-app.en.html"><span class="src">Adam Wiggins</span><div class="t">The Twelve-Factor App</div><div class="s">Config from env, backing services, build/release/run, stateless, logs as streams.</div></a><a class="row" href="k8s-api-conventions.en.html"><span class="src">Kubernetes</span><div class="t">K8s API Conventions</div><div class="s">Declarative, spec/status separation, conditions, optimistic concurrency, lists over maps.</div></a><a class="row" href="stripe-online-migrations.en.html"><span class="src">Stripe</span><div class="t">Online Migrations at Scale</div><div class="s">The four-phase online migration; never switch reads & writes together; reversible.</div></a><a class="row" href="stripe-idempotency.en.html"><span class="src">Stripe</span><div class="t">Idempotency</div><div class="s">Three failure points, idempotency keys, exponential backoff with jitter.</div></a><a class="row" href="how-sqlite-is-tested.en.html"><span class="src">sqlite.org</span><div class="t">How SQLite Is Tested</div><div class="s">1:590 ratio, four harnesses, coverage tiers, anomaly injection, mutation testing.</div></a><a class="row" href="antithesis-deterministic-simulation.en.html"><span class="src">Antithesis</span><div class="t">Deterministic Simulation Testing</div><div class="s">Foreseeable means handleable; perfect replay on a hypervisor; FoundationDB 50x.</div></a><a class="row" href="using-llms-to-write-code.en.html"><span class="src">Simon Willison</span><div class="t">Using LLMs to Help Write Code</div><div class="s">Six lessons: authoritarian mode, context is king, run the tests yourself.</div></a><a class="row" href="software-2-0.en.html"><span class="src">Andrej Karpathy</span><div class="t">Software 2.0</div><div class="s">Specify goals, let optimization search out a program; dataset as source, weights as binary.</div></a><a class="row" href="aider-repo-map.en.html"><span class="src">Aider</span><div class="t">Aider Repo Map</div><div class="s">tree-sitter + PageRank key symbols; structural compression beats truncation.</div></a><h3>OOSP early version</h3><a class="row" href="the-engineering-spec.html"><span class="src">early</span><div class="t">The Engineering Spec v1</div><div class="s">An earlier 50-rule general engineering spec, the precursor to OOSP.</div></a></div>
+<footer>OOSP reference library</footer>
+</div></body></html>

@@ -1,0 +1,472 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>OOSP 标准执行手册</title>
+<style>
+:root{
+  --bg:#0f1216; --bg-2:#131720; --surface:#181d27; --surface-2:#1e2430;
+  --border:rgba(240,246,252,0.07); --border-strong:rgba(240,246,252,0.16);
+  --text:#e8edf3; --dim:#9aa4af; --soft:#6e7681;
+  --rule:#d4a373; --rule-line:rgba(212,163,115,0.28); --rule-bg:rgba(212,163,115,0.07);
+  --warn:#c97a6d; --ok:#6da66d; --info:#6d8bb1;
+  --sans:-apple-system,BlinkMacSystemFont,"PingFang SC","Microsoft YaHei UI","Noto Sans CJK SC",system-ui,sans-serif;
+  --mono:"JetBrains Mono","SF Mono",Menlo,Consolas,monospace;
+  --serif:"PT Serif","Source Han Serif SC","Songti SC",Georgia,serif;
+}
+*{box-sizing:border-box;}
+html,body{margin:0;padding:0;}
+html{scroll-behavior:smooth;}
+body{background:var(--bg);color:var(--text);font-family:var(--sans);font-size:16px;line-height:1.78;-webkit-font-smoothing:antialiased;}
+.wrap{max-width:860px;margin:0 auto;padding:0 32px;}
+a{color:inherit;}
+
+/* hero */
+.hero{padding:96px 0 60px;border-bottom:1px solid var(--border);}
+.eyebrow{font-family:var(--mono);font-size:11px;letter-spacing:.24em;text-transform:uppercase;color:var(--rule);margin-bottom:22px;}
+.hero h1{font-family:var(--serif);font-weight:700;font-size:clamp(40px,6.4vw,62px);line-height:1.1;margin:0 0 18px;letter-spacing:-.012em;}
+.hero .sub{font-family:var(--serif);font-style:italic;font-size:19px;color:var(--dim);margin:0 0 34px;}
+.meta{display:flex;gap:26px;flex-wrap:wrap;font-family:var(--mono);font-size:11px;letter-spacing:.06em;color:var(--soft);padding-top:18px;border-top:1px solid var(--border);}
+.meta strong{color:var(--text);font-weight:600;}
+
+/* preamble */
+.preamble{margin:34px 0 0;padding:26px 30px;background:var(--rule-bg);border:1px solid var(--rule-line);border-radius:10px;font-size:14.5px;color:var(--dim);}
+.preamble b{color:var(--text);font-weight:600;}
+
+/* toc */
+.toc{margin:40px 0 0;padding:30px 34px;background:var(--surface);border:1px solid var(--border);border-radius:10px;}
+.toc h3{font-family:var(--mono);font-size:11px;letter-spacing:.22em;text-transform:uppercase;color:var(--rule);margin:0 0 20px;}
+.toc ol{list-style:none;margin:0;padding:0;columns:2;column-gap:40px;}
+@media(max-width:640px){.toc ol{columns:1;}}
+.toc li{padding:5px 0;font-size:14px;break-inside:avoid;}
+.toc .tn{display:inline-block;width:30px;font-family:var(--mono);font-size:11px;color:var(--rule);}
+.toc a{text-decoration:none;border-bottom:1px dotted transparent;}
+.toc a:hover{border-bottom-color:var(--rule);color:var(--rule);}
+
+/* section */
+.sec{padding:56px 0;border-top:1px solid var(--border);}
+.sec .num{font-family:var(--mono);font-size:11px;letter-spacing:.2em;text-transform:uppercase;color:var(--rule);margin-bottom:14px;}
+.sec h2{font-family:var(--serif);font-weight:700;font-size:clamp(26px,3.4vw,34px);margin:0 0 8px;letter-spacing:-.01em;}
+.sec .lead{color:var(--dim);font-size:15px;margin:0 0 22px;}
+
+/* rule list */
+ul.rules{list-style:none;margin:18px 0 0;padding:0;}
+ul.rules li{position:relative;padding:11px 0 11px 24px;border-bottom:1px solid var(--border);font-size:15px;color:var(--text);}
+ul.rules li:last-child{border-bottom:none;}
+ul.rules li::before{content:"";position:absolute;left:2px;top:19px;width:9px;height:1px;background:var(--rule);}
+ul.rules b{color:#fff;font-weight:600;}
+ul.rules .no{color:var(--warn);font-weight:600;}
+code,.mono{font-family:var(--mono);font-size:.86em;background:var(--surface-2);padding:1px 6px;border-radius:4px;color:var(--rule);}
+
+/* figure */
+.fig{margin:26px 0 6px;padding:30px 26px 18px;background:var(--surface);border:1px solid var(--border);border-radius:12px;}
+.fig svg{display:block;width:100%;height:auto;}
+.cap{font-family:var(--mono);font-size:10.5px;letter-spacing:.16em;text-transform:uppercase;color:var(--soft);text-align:center;margin-top:16px;}
+
+/* two columns */
+.two{display:grid;grid-template-columns:1fr 1fr;gap:18px;margin:22px 0 0;}
+@media(max-width:640px){.two{grid-template-columns:1fr;}}
+.col{background:var(--surface);border:1px solid var(--border);border-radius:10px;padding:20px 22px;}
+.col h4{font-family:var(--mono);font-size:11px;letter-spacing:.16em;text-transform:uppercase;margin:0 0 14px;}
+.col.human h4{color:var(--info);} .col.ai h4{color:var(--ok);}
+.col ul{list-style:none;margin:0;padding:0;} .col li{padding:6px 0;font-size:14px;color:var(--dim);border-bottom:1px solid var(--border);}
+.col li:last-child{border-bottom:none;}
+
+/* code block */
+pre{background:var(--bg-2);border:1px solid var(--border);border-radius:10px;padding:18px 20px;overflow-x:auto;font-family:var(--mono);font-size:12.5px;line-height:1.7;color:var(--dim);}
+pre b{color:var(--rule);font-weight:600;}
+
+footer{padding:60px 0 90px;border-top:1px solid var(--border);text-align:center;color:var(--soft);font-family:var(--mono);font-size:11px;letter-spacing:.12em;}
+footer .big{font-family:var(--serif);font-style:italic;font-size:18px;color:var(--dim);letter-spacing:0;margin-bottom:18px;line-height:1.6;}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <header class="hero">
+    <div class="eyebrow">OOSP · OBJECT-ORIENTED SOFTWARE PRACTICE</div>
+    <h1>OOSP 标准执行手册</h1>
+    <p class="sub">一套语言无关、适配任何程序的写代码标准——约定胜于配置,让系统越改越简单。</p>
+    <div class="meta">
+      <span>STATUS · <strong>NORMATIVE</strong></span>
+      <span>SCOPE · <strong>any program</strong></span>
+      <span>SECTIONS · <strong>16</strong></span>
+      <span>USE · <strong>CLAUDE.md 引用即强制</strong></span>
+    </div>
+    <div class="preamble">
+      <b>必须</b> = 强制;<b>应当</b> = 默认,偏离须在改动说明写明理由。<br>
+      第 14 节的钩子是真正的强制点:AI 读到后必须检查项目是否已接入,缺则提示用户安装,不得跳过。
+    </div>
+  </header>
+
+  <nav class="toc">
+    <h3>目录</h3>
+    <ol>
+      <li><span class="tn">00</span><a href="#s0">每个任务</a></li>
+      <li><span class="tn">01</span><a href="#s1">核心理念</a></li>
+      <li><span class="tn">02</span><a href="#s2">分层</a></li>
+      <li><span class="tn">03</span><a href="#s3">面向对象</a></li>
+      <li><span class="tn">04</span><a href="#s4">函数与断言</a></li>
+      <li><span class="tn">05</span><a href="#s5">接口契约</a></li>
+      <li><span class="tn">06</span><a href="#s6">数据演进</a></li>
+      <li><span class="tn">07</span><a href="#s7">配置与运行</a></li>
+      <li><span class="tn">08</span><a href="#s8">前端</a></li>
+      <li><span class="tn">09</span><a href="#s9">测试</a></li>
+      <li><span class="tn">10</span><a href="#s10">命名与可读</a></li>
+      <li><span class="tn">11</span><a href="#s11">可观测</a></li>
+      <li><span class="tn">12</span><a href="#s12">人与 AI 分工</a></li>
+      <li><span class="tn">13</span><a href="#s13">改造老项目</a></li>
+      <li><span class="tn">14</span><a href="#s14">强制执行(钩子)</a></li>
+      <li><span class="tn">15</span><a href="#s15">交付前自查</a></li>
+    </ol>
+  </nav>
+
+  <section class="sec" id="s0">
+    <div class="num">00 / WORKFLOW</div>
+    <h2>每个任务</h2>
+    <ul class="rules">
+      <li>先定:落哪层、接口的入/出/错、不变量;再写测试;再实现;最后对照第 15 节自查并<b>真正跑测试</b>。</li>
+      <li>改老代码先读第 13 节,<b>增量迁移</b>,不在老代码上堆叠。</li>
+    </ul>
+  </section>
+
+  <section class="sec" id="s1">
+    <div class="num">01 / PHILOSOPHY</div>
+    <h2>核心理念</h2>
+    <ul class="rules">
+      <li>分层;每个业务对象一个类;公共层放工具函数;<b>组合非继承</b>;逻辑无状态、数据用对象;为读者写。</li>
+      <li><b>约定胜于配置</b>:用固定约定(分层、命名、文件路径、测试位置)取代配置和每次的选择;没有可配置处,就没有分歧与特例。</li>
+    </ul>
+    <p class="lead">每加一个需求都会让系统增熵。必须主动降熵,让系统越改越简单:</p>
+    <ul class="rules">
+      <li><b>删除优于新增</b>:每加需求先找能删、能合并的;旧路径、旧字段、旧分支立即删,以负 diff 为荣。</li>
+      <li><b>每个需求顺带降一处熵</b>:把本次触及的代码迁成规范结构,并删掉被替代的旧实现(见第 13 节)。</li>
+      <li><b>消除特殊情况</b>:用设计把异常变成正常(空列表代替 <code>null</code>、默认值兜底),减少分支——特殊情况是熵的主要来源。</li>
+      <li><b>一种事只有一种做法</b>:同类任务只保留一个标准模式(统一返回、统一模板、统一定义方式);出现第二种就收敛成一种。</li>
+      <li><b>不引入不偿还自身复杂度的抽象</b>:新抽象删除的复杂度要多于它增加的,否则不加;不为不存在的需求写代码。</li>
+    </ul>
+  </section>
+
+  <section class="sec" id="s2">
+    <div class="num">02 / LAYERS</div>
+    <h2>分层</h2>
+    <p class="lead">AI 知道分层就不会分错。一张图讲完。</p>
+    <div class="fig">
+      <svg viewBox="0 0 760 360" xmlns="http://www.w3.org/2000/svg" font-family="-apple-system,sans-serif">
+        <!-- entry tier: same level -->
+        <text x="290" y="26" text-anchor="middle" fill="#6e7681" font-size="11" font-family="monospace">同一层 · 入口 / 调用方</text>
+        <rect x="40"  y="40" width="150" height="50" rx="9" fill="#1e2430" stroke="rgba(240,246,252,0.16)"/>
+        <rect x="215" y="40" width="150" height="50" rx="9" fill="#1e2430" stroke="rgba(240,246,252,0.16)"/>
+        <rect x="390" y="40" width="150" height="50" rx="9" fill="#1e2430" stroke="rgba(240,246,252,0.16)"/>
+        <text x="115" y="70" text-anchor="middle" fill="#e8edf3" font-size="15" font-weight="600">Web</text>
+        <text x="290" y="70" text-anchor="middle" fill="#e8edf3" font-size="15" font-weight="600">App</text>
+        <text x="465" y="65" text-anchor="middle" fill="#e8edf3" font-size="15" font-weight="600">Service</text>
+        <text x="465" y="82" text-anchor="middle" fill="#6e7681" font-size="9.5" font-family="monospace">本程序即 API 程序</text>
+        <!-- converging arrows to API -->
+        <g stroke="#d4a373" stroke-width="1.4" fill="none" opacity="0.85">
+          <path d="M115 92 L240 156"/>
+          <path d="M290 92 L290 156"/>
+          <path d="M465 92 L340 156"/>
+          <path d="M232 149 L243 158 L237 146"/>
+          <path d="M285 150 L290 159 L295 150"/>
+          <path d="M343 146 L337 158 L348 149"/>
+        </g>
+        <!-- API (internal) -->
+        <rect x="180" y="160" width="220" height="58" rx="9" fill="#1e2430" stroke="#d4a373" stroke-opacity="0.6"/>
+        <text x="290" y="186" text-anchor="middle" fill="#d4a373" font-size="16" font-weight="600">API</text>
+        <text x="290" y="206" text-anchor="middle" fill="#6e7681" font-size="10.5" font-family="monospace">统一接口 · 通常 HTTP</text>
+        <!-- business / dataaccess -->
+        <rect x="180" y="244" width="220" height="46" rx="9" fill="#1e2430" stroke="rgba(240,246,252,0.16)"/>
+        <rect x="180" y="306" width="220" height="46" rx="9" fill="#1e2430" stroke="rgba(240,246,252,0.16)"/>
+        <text x="290" y="272" text-anchor="middle" fill="#e8edf3" font-size="15" font-weight="600">Business</text>
+        <text x="290" y="334" text-anchor="middle" fill="#e8edf3" font-size="15" font-weight="600">DataAccess</text>
+        <g stroke="#d4a373" stroke-width="1.4" fill="none" opacity="0.85">
+          <path d="M290 218 L290 242"/><path d="M285 234 L290 243 L295 234"/>
+          <path d="M290 290 L290 304"/><path d="M285 297 L290 306 L295 297"/>
+        </g>
+        <!-- common rail -->
+        <rect x="600" y="160" width="140" height="192" rx="9" fill="#181d27" stroke="rgba(240,246,252,0.16)"/>
+        <text x="670" y="240" text-anchor="middle" fill="#e8edf3" font-size="15" font-weight="600">Common</text>
+        <text x="670" y="264" text-anchor="middle" fill="#6e7681" font-size="10" font-family="monospace">工具函数</text>
+        <text x="670" y="280" text-anchor="middle" fill="#6e7681" font-size="10" font-family="monospace">非业务逻辑</text>
+        <text x="670" y="296" text-anchor="middle" fill="#6e7681" font-size="10" font-family="monospace">供所有层调用</text>
+      </svg>
+      <div class="cap">Web / App / Service 同层,都调用 API(前后端分离为后端 HTTP-API)· 自上而下,禁止反向 / 跨层 / 成环</div>
+    </div>
+    <ul class="rules">
+      <li><b>Web / App / Service 同一层</b>(入口、调用方),都向下调用 <code>API</code>;<code>API 至 Business 至 DataAccess</code>;<code>Common</code> 放工具函数(非业务,如数据库连接),供所有层调用。</li>
+      <li><code>Service</code> 指本程序作为 API 程序对外暴露的服务面;<code>API</code> 层是组织业务调用的统一接口,<b>通常以 HTTP 协议提供</b>——前后端分离时由后端程序提供 <code>HTTP-API</code>,供前端 Web/App 调用。</li>
+      <li>调用自上而下;<span class="no">禁止</span>反向、<span class="no">禁止</span>跨层、<span class="no">禁止</span>成环。</li>
+      <li><b>每个业务对象一个类</b>(<code>userBusiness</code>、<code>orderBusiness</code>);禁止一个类管多个对象;跨对象用例放 <code>API</code> 层编排。</li>
+      <li>数据用对象承载(<code>model</code> 层,可实例化、持状态);其余层全是<b>无状态静态类</b>,禁止实例化。</li>
+      <li>命名:<code>项目.层.类名</code>,按层带后缀 <code>Web/App/Service/Api/Business/DataAccess</code>,数据实体用 <code>Info</code>,文件路径与命名空间一致。</li>
+      <li>API 是 Web/App/Service 进入业务的唯一内部接口,只有公开方法,返回统一形状(<code>success/data/error</code>);每个公开方法必须有测试。</li>
+    </ul>
+  </section>
+
+  <section class="sec" id="s3">
+    <div class="num">03 / OOP</div>
+    <h2>面向对象</h2>
+    <ul class="rules">
+      <li><span class="no">禁止继承</span>,用<b>组合 + 依赖注入</b>复用。</li>
+      <li>依赖必须在类里显式声明,禁止方法体内抓取全局或单例。</li>
+    </ul>
+  </section>
+
+  <section class="sec" id="s4">
+    <div class="num">04 / FUNCTIONS</div>
+    <h2>函数与断言</h2>
+    <ul class="rules">
+      <li>输出只由参数决定;时间、随机、当前用户、环境、全局、IO <b>必须从参数传入</b>。</li>
+      <li>纯计算与副作用分开;同一状态只有一个变更入口。</li>
+      <li>函数大小、代码重复、递归都<b>不限</b>:结构对、读得懂、不影响系统结构即可,不要为这些去重构。</li>
+      <li>关键假设与不变量用断言写进代码。</li>
+      <li>所有错误必须处理;优先把错误重定义为正常情况(空列表代替 <code>null</code>);重要设计先做两版再选。</li>
+    </ul>
+  </section>
+
+  <section class="sec" id="s5">
+    <div class="num">05 / CONTRACT</div>
+    <h2>接口契约</h2>
+    <div class="fig">
+      <svg viewBox="0 0 760 180" xmlns="http://www.w3.org/2000/svg" font-family="-apple-system,sans-serif">
+        <rect x="40" y="34" width="320" height="112" rx="10" fill="#1e2430" stroke="#6d8bb1" stroke-opacity="0.5"/>
+        <text x="200" y="62" text-anchor="middle" fill="#6d8bb1" font-size="13" font-weight="600" font-family="monospace">DESIRED · 想要什么</text>
+        <text x="200" y="92" text-anchor="middle" fill="#9aa4af" font-size="12.5">调用方写,描述最终状态</text>
+        <text x="200" y="118" text-anchor="middle" fill="#6e7681" font-size="11" font-family="monospace">声明式,不写步骤</text>
+        <rect x="400" y="34" width="320" height="112" rx="10" fill="#1e2430" stroke="#6da66d" stroke-opacity="0.5"/>
+        <text x="560" y="62" text-anchor="middle" fill="#6da66d" font-size="13" font-weight="600" font-family="monospace">ACTUAL · 现在怎样</text>
+        <text x="560" y="92" text-anchor="middle" fill="#9aa4af" font-size="12.5">系统写,条件列表反映实况</text>
+        <text x="560" y="118" text-anchor="middle" fill="#6e7681" font-size="11" font-family="monospace">type/status/reason/time</text>
+        <line x1="362" y1="90" x2="398" y2="90" stroke="rgba(240,246,252,0.16)" stroke-width="1.4" stroke-dasharray="4 4"/>
+      </svg>
+      <div class="cap">spec / status 分离 · 想要什么与现在怎样,分开存储与传输</div>
+    </div>
+    <ul class="rules">
+      <li>显式写明<b>输入、输出、错误</b>;字段显式标 <code>required/optional</code>;错误是返回值,<span class="no">禁止吞</span>、禁止默默返空。</li>
+      <li>声明式:描述想要的最终状态,不描述步骤;想要什么(调用方写)与现在怎样(系统写)分开。</li>
+      <li>状态用条件列表(<code>type/status/reason/time</code>),不用单一枚举;集合用带 <code>name</code> 的列表,不用键即数据的 map。</li>
+      <li>并发用版本号乐观锁,冲突重试,版本号对客户端不透明。</li>
+      <li>枚举用字符串,不用整数或布尔;契约不用浮点。</li>
+      <li>有副作用的接口必须<b>幂等</b>,扣款类接受幂等键;重试用指数退避加抖动。</li>
+      <li>变更先加新、再废弃、最后删旧,<span class="no">禁止</span>一次同时增删。</li>
+    </ul>
+  </section>
+
+  <section class="sec" id="s6">
+    <div class="num">06 / EVOLUTION</div>
+    <h2>数据演进</h2>
+    <div class="fig">
+      <svg viewBox="0 0 760 150" xmlns="http://www.w3.org/2000/svg" font-family="-apple-system,sans-serif">
+        <line x1="60" y1="60" x2="700" y2="60" stroke="rgba(240,246,252,0.16)" stroke-width="2"/>
+        <g>
+          <circle cx="120" cy="60" r="9" fill="#d4a373"/>
+          <circle cx="310" cy="60" r="9" fill="#d4a373"/>
+          <circle cx="500" cy="60" r="9" fill="#d4a373"/>
+          <circle cx="680" cy="60" r="9" fill="#d4a373"/>
+        </g>
+        <g font-family="monospace" font-size="11" fill="#d4a373" text-anchor="middle">
+          <text x="120" y="36">01</text><text x="310" y="36">02</text><text x="500" y="36">03</text><text x="680" y="36">04</text>
+        </g>
+        <g font-size="13" fill="#e8edf3" text-anchor="middle" font-weight="600">
+          <text x="120" y="92">双写+回填</text><text x="310" y="92">切读+比对</text><text x="500" y="92">切写</text><text x="680" y="92">删旧</text>
+        </g>
+        <text x="380" y="128" text-anchor="middle" fill="#6e7681" font-size="11" font-family="monospace">读写禁止同一次部署一起切 · 每步可回退</text>
+      </svg>
+      <div class="cap">在线迁移四阶段</div>
+    </div>
+    <ul class="rules">
+      <li>先加列再删旧列,<span class="no">禁止原地改名</span>;读写禁止同一次部署一起切。</li>
+      <li>迁移脚本幂等(<code>ALTER</code> 带 <code>IF [NOT] EXISTS</code>,<code>UPDATE</code> 带跳过条件);必须有回退脚本,会丢数据须审批。</li>
+      <li>已上线字段名禁止改义;双写期间必须自动比对,不一致告警。</li>
+    </ul>
+  </section>
+
+  <section class="sec" id="s7">
+    <div class="num">07 / CONFIG &amp; RUNTIME</div>
+    <h2>配置与运行</h2>
+    <ul class="rules">
+      <li>配置走环境变量,<span class="no">不写死</span>;后端依赖(库、缓存、队列)视为可替换附加资源,连接靠配置注入。</li>
+      <li>构建、发布、运行分离;进程无状态、可随时杀;日志写标准输出;快启动、优雅关闭。</li>
+    </ul>
+  </section>
+
+  <section class="sec" id="s8">
+    <div class="num">08 / FRONTEND</div>
+    <h2>前端</h2>
+    <p class="lead">前端(Web/App)只调 API,禁止直连 Business/DataAccess。怎么拆组件、样式、模板。</p>
+    <div class="fig">
+      <svg viewBox="0 0 760 230" xmlns="http://www.w3.org/2000/svg" font-family="-apple-system,sans-serif">
+        <!-- container wraps presentational -->
+        <rect x="40" y="40" width="430" height="160" rx="12" fill="#15191f" stroke="#6da66d" stroke-opacity="0.55"/>
+        <text x="60" y="68" fill="#6da66d" font-size="12" font-weight="600" font-family="monospace">容器组件 CONTAINER</text>
+        <text x="60" y="88" fill="#6e7681" font-size="10.5" font-family="monospace">取数据 · 持状态</text>
+        <rect x="70" y="104" width="370" height="78" rx="9" fill="#1e2430" stroke="#6d8bb1" stroke-opacity="0.55"/>
+        <text x="255" y="134" text-anchor="middle" fill="#6d8bb1" font-size="12" font-weight="600" font-family="monospace">展示组件 PRESENTATIONAL</text>
+        <text x="255" y="158" text-anchor="middle" fill="#9aa4af" font-size="11.5">只靠 props 渲染 · 同 props 同渲染</text>
+        <!-- data flow -->
+        <text x="630" y="58" text-anchor="middle" fill="#d4a373" font-size="11" font-family="monospace">API</text>
+        <rect x="560" y="70" width="140" height="44" rx="8" fill="#1e2430" stroke="#d4a373" stroke-opacity="0.45"/>
+        <text x="630" y="97" text-anchor="middle" fill="#9aa4af" font-size="11">数据</text>
+        <path d="M560 92 L474 92" stroke="#d4a373" stroke-width="1.4" fill="none"/>
+        <path d="M482 88 L474 92 L482 96" stroke="#d4a373" stroke-width="1.4" fill="none"/>
+        <text x="255" y="216" text-anchor="middle" fill="#6e7681" font-size="10.5" font-family="monospace">props 自上而下 · 变更用回调上抛 · 单向数据流</text>
+      </svg>
+      <div class="cap">拆组件 · 容器取数据,展示靠 props,两者分开</div>
+    </div>
+    <ul class="rules">
+      <li><span class="no">禁止 SPA</span>(单页应用);前端页面由后端 <code>HTTP-API</code> 驱动。</li>
+      <li><b>页面与组件必须使用统一的模板</b>(共用基础模板/布局),不各写各的。</li>
+      <li><b>拆组件:</b>一个组件一件事;展示组件只靠 props 渲染,容器组件取数据加持状态,两者分开;数据只在容器经 API 取。</li>
+      <li>按职责拆组件(职责含“并且”就拆),不按行数或重复拆;本地状态留组件内,共享状态上提;单向数据流,变更用回调上抛;props 显式声明类型与必填。</li>
+      <li>组合优先,用插槽传可变部分,<span class="no">禁止继承</span>扩展组件;副作用集中在 effect;组件顶部写职责加 props 示例;一组件一文件,测试同位。</li>
+      <li><b>拆样式:</b><span class="no">禁止在页面内写 CSS</span>(不用页面内 <code>&lt;style&gt;</code> 或行内 style),样式放组件样式文件;样式跟随组件、作用域限定,禁止泄漏全局;颜色、间距、字号用集中令牌,禁止魔法值;令牌、布局、主题分离;类名用块-元素-修饰符;禁止 <code>!important</code>。</li>
+      <li><b>拆模板:</b>模板不写业务逻辑;可变内容用插槽注入;列表用稳定 key,不用下标。</li>
+    </ul>
+  </section>
+
+  <section class="sec" id="s9">
+    <div class="num">09 / TESTING</div>
+    <h2>测试</h2>
+    <div class="fig">
+      <svg viewBox="0 0 760 170" xmlns="http://www.w3.org/2000/svg" font-family="-apple-system,sans-serif">
+        <rect x="80"  y="96" width="170" height="44" rx="7" fill="#1e2430" stroke="rgba(240,246,252,0.16)"/>
+        <rect x="295" y="70" width="170" height="70" rx="7" fill="#1e2430" stroke="#d4a373" stroke-opacity="0.35"/>
+        <rect x="510" y="40" width="170" height="100" rx="7" fill="#1e2430" stroke="#d4a373" stroke-opacity="0.6"/>
+        <text x="165" y="123" text-anchor="middle" fill="#9aa4af" font-size="12" font-weight="600">语句覆盖</text>
+        <text x="380" y="110" text-anchor="middle" font-size="12" font-weight="600" fill="#d4a373">分支覆盖</text>
+        <text x="595" y="95" text-anchor="middle" fill="#d4a373" font-size="12" font-weight="600">条件判定</text>
+        <text x="165" y="160" text-anchor="middle" fill="#6e7681" font-size="10" font-family="monospace">弱</text>
+        <text x="595" y="160" text-anchor="middle" fill="#6e7681" font-size="10" font-family="monospace">强 · 关键模块向此对齐</text>
+        <path d="M250 118 L293 100" stroke="#6e7681" stroke-width="1.2" fill="none"/>
+        <path d="M465 92 L508 78" stroke="#6e7681" stroke-width="1.2" fill="none"/>
+      </svg>
+      <div class="cap">覆盖率分档 · 语句 &lt; 分支 &lt; 条件判定</div>
+    </div>
+    <ul class="rules">
+      <li>测试与代码同次提交;修 bug 先写复现测试;测试在隔离环境跑,不依赖网络、生产、真实时间。</li>
+      <li>重要不变量写成断言;<b>API 公开方法覆盖正常加异常</b>,Business 与 Common 完整覆盖;不止覆盖正常路径。</li>
+      <li>覆盖率分档:语句 &lt; 分支 &lt; 条件判定,关键模块向高档对齐;故障(OOM、IO、超时、断网)可人为注入并覆盖;用变异测试检验测试有效性。</li>
+      <li>unit 约定:每类对应 <code>unit</code> 下同命名空间同名测试文件,测试函数与被测同名,每个测试类有 <code>test</code> 入口统一调用。</li>
+    </ul>
+  </section>
+
+  <section class="sec" id="s10">
+    <div class="num">10 / NAMING</div>
+    <h2>命名与可读</h2>
+    <ul class="rules">
+      <li>为读者写,<span class="no">禁止缩写</span>;数值带单位(<code>timeout_ms</code>);按显著性递减命名(<code>latency_ms_max</code>);回调放末尾,用名词不用现在分词。</li>
+      <li>注释只解释为什么;模块和类顶部写一句话职责加使用示例,改动同步更新;<span class="no">禁止 emoji</span>;文档先结论后展开,不重复总结。</li>
+    </ul>
+  </section>
+
+  <section class="sec" id="s11">
+    <div class="num">11 / OBSERVABILITY</div>
+    <h2>可观测</h2>
+    <ul class="rules">
+      <li>重要状态变更留时间、操作者、前值、后值;每个失败可唯一定位到代码点;日志、指标、链路三者并存;实体有稳定唯一 ID 贯穿三者。</li>
+    </ul>
+  </section>
+
+  <section class="sec" id="s12">
+    <div class="num">12 / HUMAN &amp; AI</div>
+    <h2>人与 AI 分工</h2>
+    <div class="two">
+      <div class="col human">
+        <h4>人定 · 不得外包</h4>
+        <ul>
+          <li>做什么</li>
+          <li>分层与职责</li>
+          <li>接口签名</li>
+          <li>不变量</li>
+          <li>最终能不能跑的验证</li>
+        </ul>
+      </div>
+      <div class="col ai">
+        <h4>AI 做</h4>
+        <ul>
+          <li>实现</li>
+          <li>命名、循环边界</li>
+          <li>样板代码</li>
+          <li>可读性修整</li>
+          <li>具体测试用例</li>
+        </ul>
+      </div>
+    </div>
+    <ul class="rules">
+      <li>AI 代码必须经人<b>实跑验证</b>;优先稳定主流库,新库要核实;从简起步,测得到改善再加复杂度;给 AI 高信号上下文(接口、签名、相关片段,非整库)。</li>
+    </ul>
+  </section>
+
+  <section class="sec" id="s13">
+    <div class="num">13 / LEGACY</div>
+    <h2>改造老项目</h2>
+    <p class="lead">新需求触及哪片,就把哪片绞杀式迁成本规范结构。</p>
+    <div class="fig">
+      <svg viewBox="0 0 760 180" xmlns="http://www.w3.org/2000/svg" font-family="-apple-system,sans-serif">
+        <rect x="40" y="40" width="200" height="100" rx="10" fill="#1a1411" stroke="#c97a6d" stroke-opacity="0.45"/>
+        <text x="140" y="34" text-anchor="middle" fill="#c97a6d" font-size="11" font-family="monospace">老代码</text>
+        <rect x="520" y="40" width="200" height="100" rx="10" fill="#141a16" stroke="#6da66d" stroke-opacity="0.5"/>
+        <text x="620" y="34" text-anchor="middle" fill="#6da66d" font-size="11" font-family="monospace">OOSP 结构</text>
+        <g font-family="monospace" font-size="10.5" fill="#9aa4af" text-anchor="middle">
+          <text x="380" y="58">1 圈定本次触及的片</text>
+          <text x="380" y="82">2 提取+补测试,行为不变</text>
+          <text x="380" y="106">3 调用方指向新结构</text>
+          <text x="380" y="130">4 落新需求 + 删旧</text>
+        </g>
+        <path d="M242 90 L330 90" stroke="#6e7681" stroke-width="1.2" fill="none" stroke-dasharray="4 4"/>
+        <path d="M430 90 L518 90" stroke="#6da66d" stroke-width="1.4" fill="none"/>
+        <path d="M510 86 L518 90 L510 94" stroke="#6da66d" stroke-width="1.4" fill="none"/>
+      </svg>
+      <div class="cap">一次只迁一片 · 先等价再加需求 · 每步可回退</div>
+    </div>
+    <ul class="rules">
+      <li>新需求触及哪片就先把哪片迁成本规范结构,再在新结构上改;<span class="no">禁止</span>往不合规的文件追加业务逻辑;只迁本次必须碰的,其余不动。</li>
+      <li>迁移步骤:先补覆盖现有行为的测试保持行为不变;再把调用方指向新结构确认一致;最后实现新需求并删旧。</li>
+      <li>一次一片、先等价再加需求、每步可回退;片太大拆小分次;只读不改可不迁,但须在改动说明记下债务位置。</li>
+    </ul>
+  </section>
+
+  <section class="sec" id="s14">
+    <div class="num">14 / ENFORCEMENT</div>
+    <h2>强制执行(钩子)</h2>
+    <p class="lead">这是规范真正被强制的部分,不依赖人或 AI 的自觉。</p>
+    <ul class="rules">
+      <li>必须接入提交前钩子加 CI:禁内部读时间随机、禁空 catch、缩写检查、单位检查、emoji 检查、迁移幂等、全测试通过、API 公开方法覆盖率达标。</li>
+    </ul>
+    <pre>读时间随机  grep -rnE '(Date\.now|new Date\(\)|Math\.random|time\.time\(|currentTimeMillis)' src/
+空 catch   grep -rnzE 'catch[^{]*\{\s*\}' src/
+迁移幂等   grep -rnE '^(ALTER|CREATE)' migrations/ | grep -v 'IF NOT EXISTS\|IF EXISTS'
+缩写命名   grep -rnE '\b(req|res|tmp|cfg|usr|ctx|val|tbl|hdr|mgr)\b' src/
+数值单位   grep -rnE '\b(timeout|interval|delay|size|balance)\s*[:=]' src/
+emoji      grep -rnP '[\x{1F000}-\x{1FAFF}\x{2600}-\x{27BF}]' src/</pre>
+    <ul class="rules">
+      <li><b>AI 执行约定:</b>AI 读到本节,必须检查项目是否已接入上述钩子与工具,缺则主动提示用户安装并给出步骤,补齐前不得声称达标,<span class="no">不得跳过</span>。</li>
+    </ul>
+  </section>
+
+  <section class="sec" id="s15">
+    <div class="num">15 / DEFINITION OF DONE</div>
+    <h2>交付前自查</h2>
+    <ul class="rules">
+      <li>落在声明的层,无跨层、无反向、无环;每个业务对象一个类;逻辑无状态、数据用对象;未用继承</li>
+      <li>函数输出只由参数决定,无内部读时间随机全局 IO;纯计算与副作用分离</li>
+      <li>接口入出错显式;错误是返回值未被吞;字段 required/optional 显式;有副作用的接口幂等</li>
+      <li>配置走环境变量;进程无状态;日志写标准输出</li>
+      <li>前端:组件单一职责且容器与展示分离,只调 API,props 显式,样式作用域限定,模板已拆小</li>
+      <li>不变量已写成测试;测试与代码同次提交;API 公开方法全覆盖;异常路径已覆盖</li>
+      <li>命名无缩写,数值带单位,注释解释为什么,类顶部说明已更新;全程无 emoji</li>
+      <li>老代码:本次触及的片已迁入本规范结构且行为先等价;未往老文件追加业务逻辑</li>
+      <li>第 14 节的钩子与工具齐全,缺失项已提示安装;已真正运行测试</li>
+    </ul>
+  </section>
+
+  <footer>
+    <div class="big">分层、每个业务对象一个类、组合非继承、逻辑无状态、为读者写。<br>约定胜于配置,每加需求都顺手降熵。</div>
+    OOSP 标准执行手册 · 语言无关 · 16 节 · CLAUDE.md 引用即强制
+  </footer>
+
+</div>
+</body>
+</html>

@@ -1,0 +1,31 @@
+<svg viewBox="0 0 820 360" xmlns="http://www.w3.org/2000/svg" font-family="-apple-system,BlinkMacSystemFont,'PingFang SC','Noto Sans CJK SC',sans-serif">
+  <rect width="820" height="360" rx="14" fill="#0f1216"/>
+  <rect x="0.5" y="0.5" width="819" height="359" rx="14" fill="none" stroke="rgba(240,246,252,0.06)"/>
+  <text x="300" y="36" text-anchor="middle" font-family="'JetBrains Mono',monospace" font-size="11" letter-spacing="2" fill="#6e7681">同一层 · 入口 / 调用方</text>
+  <rect x="60" y="48" width="150" height="48" rx="9" fill="#1e2430" stroke="rgba(240,246,252,0.16)"/>
+  <rect x="225" y="48" width="150" height="48" rx="9" fill="#1e2430" stroke="rgba(240,246,252,0.16)"/>
+  <rect x="390" y="48" width="150" height="48" rx="9" fill="#1e2430" stroke="rgba(240,246,252,0.16)"/>
+  <text x="135" y="77" text-anchor="middle" font-size="15" font-weight="600" fill="#e8edf3">Web</text>
+  <text x="300" y="77" text-anchor="middle" font-size="15" font-weight="600" fill="#e8edf3">App</text>
+  <text x="465" y="77" text-anchor="middle" font-size="15" font-weight="600" fill="#e8edf3">Service</text>
+  <g stroke="#d4a373" stroke-width="1.5" fill="none" opacity="0.85">
+    <path d="M135 98 L255 160"/><path d="M300 98 L300 160"/><path d="M465 98 L345 160"/>
+    <path d="M248 154 L258 162 L252 151"/><path d="M295 154 L300 163 L305 154"/><path d="M347 151 L341 162 L352 154"/>
+  </g>
+  <rect x="190" y="162" width="220" height="52" rx="9" fill="#1e2430" stroke="#d4a373" stroke-opacity="0.65"/>
+  <text x="300" y="186" text-anchor="middle" font-size="16" font-weight="700" fill="#d4a373">API</text>
+  <text x="300" y="204" text-anchor="middle" font-family="'JetBrains Mono',monospace" font-size="10" fill="#6e7681">统一接口 · 通常 HTTP</text>
+  <rect x="190" y="238" width="220" height="44" rx="9" fill="#1e2430" stroke="rgba(240,246,252,0.16)"/>
+  <rect x="190" y="298" width="220" height="44" rx="9" fill="#1e2430" stroke="rgba(240,246,252,0.16)"/>
+  <text x="300" y="265" text-anchor="middle" font-size="15" font-weight="600" fill="#e8edf3">Business</text>
+  <text x="300" y="325" text-anchor="middle" font-size="15" font-weight="600" fill="#e8edf3">DataAccess</text>
+  <g stroke="#d4a373" stroke-width="1.5" fill="none" opacity="0.85">
+    <path d="M300 214 L300 236"/><path d="M295 228 L300 237 L305 228"/>
+    <path d="M300 282 L300 296"/><path d="M295 290 L300 299 L305 290"/>
+  </g>
+  <rect x="610" y="162" width="150" height="180" rx="9" fill="#181d27" stroke="rgba(240,246,252,0.16)"/>
+  <text x="685" y="244" text-anchor="middle" font-size="15" font-weight="600" fill="#e8edf3">Common</text>
+  <text x="685" y="266" text-anchor="middle" font-family="'JetBrains Mono',monospace" font-size="10" fill="#6e7681">工具函数</text>
+  <text x="685" y="282" text-anchor="middle" font-family="'JetBrains Mono',monospace" font-size="10" fill="#6e7681">供所有层调用</text>
+  <text x="410" y="352" text-anchor="middle" font-family="'JetBrains Mono',monospace" font-size="10" fill="#6e7681">调用自上而下 · 禁止反向 / 跨层 / 成环</text>
+</svg>

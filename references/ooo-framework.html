@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html lang="zh-CN"><head><meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>OOO 面向对象框架</title><style>
+:root{
+  --bg:#0f1216;--bg-2:#131720;--surface:#181d27;--surface-2:#1e2430;
+  --border:rgba(240,246,252,0.07);--border-strong:rgba(240,246,252,0.16);
+  --text:#e8edf3;--dim:#9aa4af;--soft:#6e7681;
+  --rule:#d4a373;--rule-line:rgba(212,163,115,0.28);--rule-bg:rgba(212,163,115,0.07);
+  --warn:#c97a6d;--ok:#6da66d;--info:#6d8bb1;
+  --sans:-apple-system,BlinkMacSystemFont,"PingFang SC","Microsoft YaHei UI","Noto Sans CJK SC",system-ui,sans-serif;
+  --mono:"JetBrains Mono","SF Mono",Menlo,Consolas,monospace;
+  --serif:"PT Serif","Source Han Serif SC","Songti SC",Georgia,serif;
+}
+*{box-sizing:border-box;}
+html,body{margin:0;padding:0;}
+html{scroll-behavior:smooth;}
+body{background:var(--bg);color:var(--text);font-family:var(--sans);font-size:16px;line-height:1.78;-webkit-font-smoothing:antialiased;}
+.wrap{max-width:880px;margin:0 auto;padding:0 32px;}
+a{color:inherit;}
+.hero{padding:92px 0 56px;border-bottom:1px solid var(--border);}
+.eyebrow{font-family:var(--mono);font-size:11px;letter-spacing:.24em;text-transform:uppercase;color:var(--rule);margin-bottom:22px;}
+.hero h1{font-family:var(--serif);font-weight:700;font-size:clamp(36px,5.6vw,56px);line-height:1.12;margin:0 0 18px;letter-spacing:-.012em;}
+.hero .sub{font-family:var(--serif);font-style:italic;font-size:19px;color:var(--dim);margin:0 0 32px;}
+.meta{display:flex;gap:24px;flex-wrap:wrap;font-family:var(--mono);font-size:11px;letter-spacing:.05em;color:var(--soft);padding-top:18px;border-top:1px solid var(--border);}
+.meta strong{color:var(--text);font-weight:600;}
+.back{display:inline-block;margin:26px 0 0;font-family:var(--mono);font-size:11px;letter-spacing:.1em;color:var(--soft);text-decoration:none;}
+.back:hover{color:var(--rule);}
+.sec{padding:50px 0;border-top:1px solid var(--border);}
+.sec .num{font-family:var(--mono);font-size:11px;letter-spacing:.2em;text-transform:uppercase;color:var(--rule);margin-bottom:13px;}
+.sec h2{font-family:var(--serif);font-weight:700;font-size:clamp(24px,3.2vw,31px);margin:0 0 10px;letter-spacing:-.01em;}
+.sec p{margin:0 0 14px;color:var(--dim);font-size:15.5px;}
+.sec p strong,.sec p b{color:var(--text);font-weight:600;}
+ul.rules{list-style:none;margin:16px 0 0;padding:0;}
+ul.rules li{position:relative;padding:10px 0 10px 22px;border-bottom:1px solid var(--border);font-size:15px;}
+ul.rules li:last-child{border-bottom:none;}
+ul.rules li::before{content:"";position:absolute;left:2px;top:18px;width:9px;height:1px;background:var(--rule);}
+ul.rules b{color:#fff;font-weight:600;}
+code{font-family:var(--mono);font-size:.86em;background:var(--surface-2);padding:1px 6px;border-radius:4px;color:var(--rule);}
+.cards{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin:22px 0 6px;}
+@media(max-width:620px){.cards{grid-template-columns:1fr;}}
+.card{background:var(--surface);border:1px solid var(--border);border-radius:11px;padding:20px 22px;}
+.card h4{font-family:var(--mono);font-size:11px;letter-spacing:.14em;text-transform:uppercase;margin:0 0 12px;color:var(--dim);}
+.card.a h4{color:var(--warn);} .card.b h4{color:var(--ok);} .card.c h4{color:var(--info);}
+.card p{font-size:13.5px;margin:0;color:var(--dim);}
+.steps{display:flex;gap:10px;margin:24px 0 6px;flex-wrap:wrap;}
+.step{flex:1;min-width:120px;background:var(--surface);border:1px solid var(--border);border-radius:10px;padding:16px 14px;}
+.step .n{font-family:var(--mono);font-size:11px;color:var(--rule);}
+.step .t{font-weight:600;font-size:14px;margin-top:6px;}
+.step .d{font-size:12px;color:var(--soft);margin-top:5px;}
+.quote{margin:28px 0;padding:22px 26px;border-left:2px solid var(--rule);background:var(--rule-bg);font-family:var(--serif);font-style:italic;font-size:18px;color:var(--text);}
+.quote .by{display:block;margin-top:12px;font-family:var(--mono);font-style:normal;font-size:10.5px;letter-spacing:.12em;text-transform:uppercase;color:var(--soft);}
+.stat{display:flex;gap:30px;flex-wrap:wrap;margin:24px 0 6px;}
+.stat .b{font-family:var(--serif);font-size:38px;font-weight:700;color:var(--rule);line-height:1;}
+.stat .l{font-size:12px;color:var(--soft);margin-top:6px;font-family:var(--mono);letter-spacing:.06em;}
+table.kv{width:100%;border-collapse:collapse;margin:20px 0 6px;font-size:14px;}
+table.kv td,table.kv th{border:1px solid var(--border);padding:10px 14px;text-align:left;vertical-align:top;}
+table.kv th{font-family:var(--mono);font-size:11px;letter-spacing:.08em;text-transform:uppercase;color:var(--rule);font-weight:600;}
+table.kv td:first-child{font-family:var(--mono);font-size:12.5px;color:var(--text);white-space:nowrap;}
+table.kv td{color:var(--dim);}
+.fig{margin:24px 0 6px;padding:26px 22px 14px;background:var(--surface);border:1px solid var(--border);border-radius:12px;}
+.fig svg{display:block;width:100%;height:auto;}
+.cap{font-family:var(--mono);font-size:10.5px;letter-spacing:.14em;text-transform:uppercase;color:var(--soft);text-align:center;margin-top:14px;}
+.tie{margin:22px 0 6px;padding:18px 22px;border:1px dashed var(--rule-line);border-radius:10px;background:var(--rule-bg);font-size:14px;color:var(--dim);}
+.tie b{color:var(--rule);}
+footer{padding:54px 0 84px;border-top:1px solid var(--border);text-align:center;color:var(--soft);font-family:var(--mono);font-size:11px;letter-spacing:.12em;}
+.idx{margin:30px 0 0;}
+.idx h3{font-family:var(--mono);font-size:11px;letter-spacing:.2em;text-transform:uppercase;color:var(--rule);margin:34px 0 14px;}
+.idx .row{display:block;text-decoration:none;border:1px solid var(--border);border-radius:11px;padding:18px 22px;margin-bottom:10px;background:var(--surface);transition:border-color .15s;}
+.idx .row:hover{border-color:var(--rule-line);}
+.idx .row .t{font-family:var(--serif);font-size:18px;color:var(--text);}
+.idx .row .s{font-size:13px;color:var(--soft);margin-top:4px;}
+.idx .row .src{font-family:var(--mono);font-size:10px;letter-spacing:.1em;text-transform:uppercase;color:var(--rule);}
+</style></head>
+<body><div class="wrap">
+<header class="hero">
+<div class="eyebrow">OOSP · 编程框架</div>
+<h1>OOO 面向对象框架</h1>
+<p class="sub">万物皆对象,对象皆数据——OOSP 的编程内核、分层架构与测试约定。</p>
+<div class="meta"><span>来源 · <strong>docs/ooo-*.md</strong></span><span>范畴 · <strong>OOSP 自有</strong></span></div>
+<a class="back" href="index.html">&larr; 返回参考文档目录</a>
+</header>
+<section class="sec"><div class="num">OOO / 面向对象</div><h2>三句话立场</h2><p>OOO 是 OOSP 的编程内核:<b>万物皆对象,对象皆数据,对象是组织代码的最小单位</b>。</p><ul class="rules"><li>面向对象思维:用结构化描述定义类,用命名空间组织代码。</li><li>逻辑与数据分离:数据用对象承载,逻辑用<b>无状态</b>的类处理。</li><li>组合替代继承:禁止继承,用组合 + 依赖注入复用能力。</li><li>this 用箭头函数管理,异步用 async/await。</li></ul></section><section class="sec"><div class="num">结构</div><h2>分层架构</h2><p>项目按职责分层,层与层之间靠接口通信,依赖<b>单向</b>。</p><div class="fig"><svg viewBox="0 0 760 330" xmlns="http://www.w3.org/2000/svg" font-family="-apple-system,sans-serif">
+<text x="280" y="24" text-anchor="middle" fill="#6e7681" font-size="11" font-family="monospace">同一层 · 入口 / 调用方</text>
+<rect x="40" y="38" width="150" height="48" rx="9" fill="#1e2430" stroke="rgba(240,246,252,0.16)"/>
+<rect x="205" y="38" width="150" height="48" rx="9" fill="#1e2430" stroke="rgba(240,246,252,0.16)"/>
+<rect x="370" y="38" width="150" height="48" rx="9" fill="#1e2430" stroke="rgba(240,246,252,0.16)"/>
+<text x="115" y="67" text-anchor="middle" fill="#e8edf3" font-size="14" font-weight="600">Web</text>
+<text x="280" y="67" text-anchor="middle" fill="#e8edf3" font-size="14" font-weight="600">App</text>
+<text x="445" y="67" text-anchor="middle" fill="#e8edf3" font-size="14" font-weight="600">Service</text>
+<g stroke="#d4a373" stroke-width="1.4" fill="none" opacity="0.85">
+<path d="M115 88 L235 150"/><path d="M280 88 L280 150"/><path d="M445 88 L325 150"/>
+<path d="M228 144 L238 152 L232 141"/><path d="M275 144 L280 153 L285 144"/><path d="M327 141 L321 152 L332 144"/></g>
+<rect x="170" y="152" width="220" height="52" rx="9" fill="#1e2430" stroke="#d4a373" stroke-opacity="0.6"/>
+<text x="280" y="176" text-anchor="middle" fill="#d4a373" font-size="15" font-weight="600">API</text>
+<text x="280" y="195" text-anchor="middle" fill="#6e7681" font-size="10" font-family="monospace">统一接口 · 通常 HTTP</text>
+<rect x="170" y="228" width="220" height="42" rx="9" fill="#1e2430" stroke="rgba(240,246,252,0.16)"/>
+<rect x="170" y="286" width="220" height="42" rx="9" fill="#1e2430" stroke="rgba(240,246,252,0.16)"/>
+<text x="280" y="254" text-anchor="middle" fill="#e8edf3" font-size="14" font-weight="600">Business</text>
+<text x="280" y="312" text-anchor="middle" fill="#e8edf3" font-size="14" font-weight="600">DataAccess</text>
+<g stroke="#d4a373" stroke-width="1.4" fill="none" opacity="0.85">
+<path d="M280 204 L280 226"/><path d="M275 218 L280 227 L285 218"/>
+<path d="M280 270 L280 284"/><path d="M275 277 L280 286 L285 277"/></g>
+<rect x="600" y="152" width="130" height="176" rx="9" fill="#181d27" stroke="rgba(240,246,252,0.16)"/>
+<text x="665" y="230" text-anchor="middle" fill="#e8edf3" font-size="14" font-weight="600">Common</text>
+<text x="665" y="252" text-anchor="middle" fill="#6e7681" font-size="9.5" font-family="monospace">工具函数</text>
+<text x="665" y="268" text-anchor="middle" fill="#6e7681" font-size="9.5" font-family="monospace">供所有层调用</text>
+</svg><div class="cap">分层与单向调用</div></div><ul class="rules"><li>Web / App / Service 同层(入口、调用方),都向下调用 API。</li><li>API 是组织业务调用的统一接口,只有公开方法,返回统一形状,100% 测试。</li><li>API 至 Business 至 DataAccess;Common 放工具函数,供所有层调用。</li><li>每个业务对象一个类;数据实体(model)才可实例化、持状态。</li><li>命名空间 = 项目.层.类名,按层带后缀;文件路径与命名空间一致。</li></ul></section><section class="sec"><div class="num">实例化</div><h2>谁能持有状态</h2><p>只有数据对象需要实例;业务、服务、工具一律静态。</p><div class="cards"><div class="card b"><h4>数据类(model)</h4><p>承载用户、订单等实体,可 create、可持状态、可有取值/校验方法。</p></div><div class="card a"><h4>逻辑类(其余各层)</h4><p>API / Business / DataAccess / Common 一律无状态静态类,禁止实例化。</p></div></div></section><section class="sec"><div class="num">测试</div><h2>约定胜于配置</h2><p>测试与代码同等公民,按约定组织,API 层 100% 覆盖。</p><ul class="rules"><li>每个类对应 <code>unit/</code> 下同命名空间的同名测试文件。</li><li>测试函数与被测函数同名;每个测试类有 <code>test</code> 入口统一调用。</li><li>API 层每个公开方法都要测,正常路径与异常路径都覆盖。</li><li>Business、Common 完整覆盖。</li></ul></section><section class="sec"><div class="num">设计思想</div><h2>文档与类头</h2><ul class="rules"><li>不使用 emoji。</li><li>文档用总分结构:先最精简地给结论,再展开,结尾不重复总结。</li><li>每次修改类,同步更新类头部说明,说明里带使用 demo。</li></ul></section>
+<footer>参考文档 · OOSP 知识库 · <a href="index.html" style="color:var(--rule);text-decoration:none">目录</a></footer>
+</div></body></html>

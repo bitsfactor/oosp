@@ -1,0 +1,1091 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>The Engineering Spec · 软件工程通用规范</title>
+<style>
+  :root {
+    --bg: #0f1216;
+    --bg-2: #131720;
+    --surface: #181d27;
+    --surface-2: #1e2430;
+    --border: rgba(240,246,252,0.07);
+    --border-strong: rgba(240,246,252,0.16);
+    --text: #e8edf3;
+    --text-dim: #9aa4af;
+    --text-soft: #6e7681;
+    --rule: #d4a373;
+    --rule-bg: rgba(212,163,115,0.07);
+    --rule-line: rgba(212,163,115,0.28);
+    --warn: #c97a6d;
+    --warn-bg: rgba(201,122,109,0.06);
+    --ok: #6da66d;
+    --ok-bg: rgba(109,166,109,0.06);
+    --info: #6d8bb1;
+    --font-sans: -apple-system, BlinkMacSystemFont, "PingFang SC", "Microsoft YaHei UI", "Hiragino Sans GB", "Noto Sans CJK SC", system-ui, "Helvetica Neue", sans-serif;
+    --font-mono: "JetBrains Mono", "SF Mono", "Menlo", "Consolas", monospace;
+    --font-serif: "PT Serif", "Source Han Serif SC", "Songti SC", "Iowan Old Style", Georgia, serif;
+  }
+
+  * { box-sizing: border-box; }
+  html, body { margin: 0; padding: 0; }
+  html { scroll-behavior: smooth; }
+
+  body {
+    background: var(--bg);
+    color: var(--text);
+    font-family: var(--font-sans);
+    font-size: 16px;
+    line-height: 1.78;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  .wrap {
+    max-width: 800px;
+    margin: 0 auto;
+    padding: 0 32px;
+  }
+
+  /* ─── HERO ─── */
+  .hero {
+    padding: 100px 0 70px;
+    border-bottom: 1px solid var(--border);
+  }
+  .hero .eyebrow {
+    font-family: var(--font-mono);
+    font-size: 11px;
+    letter-spacing: 0.24em;
+    text-transform: uppercase;
+    color: var(--rule);
+    margin-bottom: 24px;
+  }
+  .hero h1 {
+    font-family: var(--font-serif);
+    font-weight: 600;
+    font-size: clamp(40px, 6vw, 60px);
+    line-height: 1.12;
+    margin: 0 0 18px;
+    letter-spacing: -0.012em;
+  }
+  .hero .subtitle {
+    font-family: var(--font-serif);
+    font-style: italic;
+    font-size: 19px;
+    color: var(--text-dim);
+    margin: 0 0 36px;
+  }
+  .hero .meta-line {
+    display: flex;
+    gap: 28px;
+    flex-wrap: wrap;
+    font-family: var(--font-mono);
+    font-size: 11px;
+    letter-spacing: 0.06em;
+    color: var(--text-soft);
+    padding-top: 18px;
+    border-top: 1px solid var(--border);
+  }
+  .hero .meta-line span strong {
+    color: var(--text);
+    font-weight: 600;
+  }
+
+  /* ─── TOC ─── */
+  .toc {
+    margin: 56px 0 0;
+    padding: 32px 36px;
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 8px;
+  }
+  .toc h3 {
+    font-family: var(--font-mono);
+    font-size: 11px;
+    letter-spacing: 0.22em;
+    text-transform: uppercase;
+    color: var(--rule);
+    margin: 0 0 22px;
+  }
+  .toc ol {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    columns: 2;
+    column-gap: 36px;
+  }
+  @media (max-width: 640px) { .toc ol { columns: 1; } }
+  .toc li {
+    padding: 5px 0;
+    font-size: 14px;
+    break-inside: avoid;
+  }
+  .toc li .tnum {
+    display: inline-block;
+    width: 30px;
+    font-family: var(--font-mono);
+    font-size: 11px;
+    color: var(--rule);
+    letter-spacing: 0.04em;
+  }
+  .toc a {
+    color: var(--text);
+    text-decoration: none;
+    border-bottom: 1px dotted transparent;
+  }
+  .toc a:hover { border-bottom-color: var(--rule); color: var(--rule); }
+
+  /* ─── PREAMBLE ─── */
+  .preamble {
+    margin: 70px 0 30px;
+    padding: 36px 40px;
+    background: var(--surface);
+    border-left: 3px solid var(--rule);
+    border-radius: 4px;
+  }
+  .preamble h3 {
+    font-family: var(--font-mono);
+    font-size: 11px;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    color: var(--rule);
+    margin: 0 0 16px;
+  }
+  .preamble p {
+    font-size: 16px;
+    line-height: 1.78;
+    color: var(--text-dim);
+    margin: 12px 0;
+  }
+  .preamble strong { color: var(--text); }
+  .preamble em { color: var(--rule); font-style: normal; font-weight: 500; }
+
+  /* ─── SECTION ─── */
+  section.spec {
+    padding: 80px 0 16px;
+    border-top: 1px solid var(--border);
+  }
+  .sec-eyebrow {
+    font-family: var(--font-mono);
+    font-size: 12px;
+    letter-spacing: 0.16em;
+    color: var(--rule);
+    margin-bottom: 14px;
+  }
+  h2 {
+    font-family: var(--font-serif);
+    font-weight: 600;
+    font-size: clamp(28px, 4vw, 38px);
+    line-height: 1.2;
+    margin: 0 0 14px;
+    letter-spacing: -0.008em;
+  }
+  .sec-intro {
+    font-size: 15px;
+    color: var(--text-dim);
+    margin: 0 0 36px;
+    line-height: 1.75;
+    max-width: 680px;
+    font-style: italic;
+  }
+
+  /* ─── RULE ─── */
+  .rule {
+    margin: 30px 0;
+    padding: 0 0 0 26px;
+    border-left: 2px solid var(--border);
+    position: relative;
+  }
+  .rule:hover { border-left-color: var(--rule-line); }
+  .rule .rid {
+    font-family: var(--font-mono);
+    font-size: 11px;
+    letter-spacing: 0.08em;
+    color: var(--rule);
+    margin-bottom: 6px;
+    display: block;
+  }
+  .rule .statement {
+    font-family: var(--font-serif);
+    font-size: 20px;
+    line-height: 1.45;
+    color: var(--text);
+    font-weight: 600;
+    margin: 0 0 14px;
+  }
+  .rule .statement em {
+    font-style: normal;
+    color: var(--rule);
+  }
+  .rule .rationale {
+    font-size: 15px;
+    line-height: 1.75;
+    color: var(--text-dim);
+    margin: 8px 0 14px;
+  }
+  .rule .rationale strong { color: var(--text); }
+  .rule .rationale code {
+    font-family: var(--font-mono);
+    font-size: 0.88em;
+    padding: 1px 5px;
+    background: var(--surface-2);
+    border: 1px solid var(--border);
+    border-radius: 3px;
+    color: var(--rule);
+  }
+
+  /* ─── 反例 / 正例 ─── */
+  .example {
+    margin: 14px 0;
+    padding: 14px 18px;
+    border-radius: 6px;
+    font-size: 14px;
+    line-height: 1.7;
+  }
+  .example.bad {
+    background: var(--warn-bg);
+    border-left: 2px solid var(--warn);
+    color: var(--text-dim);
+  }
+  .example.good {
+    background: var(--ok-bg);
+    border-left: 2px solid var(--ok);
+    color: var(--text-dim);
+  }
+  .example .label {
+    font-family: var(--font-mono);
+    font-size: 10px;
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+    display: block;
+    margin-bottom: 6px;
+  }
+  .example.bad .label { color: var(--warn); }
+  .example.good .label { color: var(--ok); }
+  .example strong { color: var(--text); }
+  .example code {
+    font-family: var(--font-mono);
+    font-size: 0.88em;
+    padding: 1px 5px;
+    background: var(--bg-2);
+    border-radius: 3px;
+    color: var(--text);
+  }
+
+  /* ─── Appendix ─── */
+  .appendix {
+    margin: 100px 0 0;
+    padding: 60px 0 30px;
+    border-top: 2px solid var(--border);
+  }
+  .appendix h2 {
+    font-size: 28px;
+  }
+  .appendix .sec-eyebrow {
+    color: var(--info);
+  }
+
+  table.translation {
+    width: 100%;
+    border-collapse: collapse;
+    margin-top: 30px;
+    font-size: 14px;
+  }
+  table.translation td {
+    padding: 14px 16px;
+    border-bottom: 1px solid var(--border);
+    vertical-align: top;
+  }
+  table.translation tr:last-child td { border-bottom: none; }
+  table.translation td:first-child {
+    width: 42%;
+    color: var(--text-dim);
+    font-family: var(--font-mono);
+    font-size: 12px;
+    line-height: 1.55;
+  }
+  table.translation td:last-child {
+    color: var(--text);
+    border-left: 1px solid var(--border);
+    padding-left: 20px;
+    line-height: 1.6;
+  }
+
+  .lint-block {
+    margin: 22px 0;
+    padding: 20px 24px;
+    background: var(--bg-2);
+    border: 1px solid var(--border);
+    border-radius: 6px;
+  }
+  .lint-block .lhead {
+    font-family: var(--font-mono);
+    font-size: 11px;
+    letter-spacing: 0.12em;
+    color: var(--rule);
+    margin-bottom: 6px;
+  }
+  .lint-block .ldesc {
+    font-size: 14px;
+    color: var(--text-dim);
+    margin: 4px 0 10px;
+  }
+  .lint-block code {
+    display: block;
+    font-family: var(--font-mono);
+    font-size: 13px;
+    padding: 12px 14px;
+    background: var(--bg);
+    border: 1px solid var(--border);
+    border-radius: 4px;
+    color: var(--text);
+    overflow-x: auto;
+    white-space: pre;
+    line-height: 1.5;
+  }
+
+  .source-list {
+    margin-top: 28px;
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+    gap: 18px;
+  }
+  .source {
+    padding: 16px 18px;
+    border-left: 2px solid var(--border);
+    background: var(--surface);
+    border-radius: 0 4px 4px 0;
+  }
+  .source .stitle {
+    font-size: 14px;
+    font-weight: 600;
+    color: var(--text);
+  }
+  .source .sauthor {
+    display: block;
+    margin-top: 2px;
+    font-family: var(--font-mono);
+    font-size: 11px;
+    color: var(--text-soft);
+    letter-spacing: 0.04em;
+  }
+  .source .sweight {
+    margin-top: 8px;
+    font-size: 12px;
+    color: var(--text-dim);
+    line-height: 1.55;
+  }
+
+  /* ─── footer ─── */
+  footer {
+    margin-top: 80px;
+    padding: 50px 0 80px;
+    border-top: 1px solid var(--border);
+    text-align: center;
+  }
+  footer .closing {
+    font-family: var(--font-serif);
+    font-size: 22px;
+    color: var(--text);
+    line-height: 1.55;
+    max-width: 580px;
+    margin: 0 auto;
+  }
+  footer .closing em {
+    font-style: normal;
+    color: var(--rule);
+  }
+  footer .stamp {
+    margin-top: 32px;
+    font-family: var(--font-mono);
+    font-size: 11px;
+    color: var(--text-soft);
+    letter-spacing: 0.1em;
+  }
+
+  /* ─── 内联 ─── */
+  .kw {
+    font-family: var(--font-mono);
+    font-size: 0.88em;
+    padding: 1px 6px;
+    background: var(--rule-bg);
+    border: 1px solid var(--rule-line);
+    border-radius: 3px;
+    color: var(--rule);
+  }
+</style>
+</head>
+<body>
+
+<div class="wrap">
+
+  <!-- ─── HERO ─── -->
+  <header class="hero">
+    <div class="eyebrow">THE ENGINEERING SPEC · v1</div>
+    <h1>软件工程通用规范</h1>
+    <p class="subtitle">蒸馏自十二份业内权威资料 · 五十条规则 · 九节</p>
+
+    <div class="meta-line">
+      <span>STATUS · <strong>NORMATIVE</strong></span>
+      <span>SCOPE · <strong>general software</strong></span>
+      <span>RFC LEVEL · <strong>2119</strong></span>
+      <span>SUCCEEDS · <strong>none</strong></span>
+    </div>
+
+    <!-- 关于这份规范 -->
+    <div class="preamble">
+      <h3>关于这份规范</h3>
+      <p>
+        这份规范不是某个项目的<strong>实施细则</strong>，也不是某个语言的<strong>风格指南</strong>。
+        它是从十二份业内权威资料里蒸馏出来的<strong>横切原则</strong>——无论你用什么语言、跑在什么平台、单机还是分布式，都适用。
+      </p>
+      <p>
+        每条规则用 RFC 2119 风格写：<span class="kw">必须</span> = MUST，<span class="kw">禁止</span> = MUST NOT，<span class="kw">应当</span> = SHOULD，<span class="kw">允许</span> = MAY。<strong>规则编号永久稳定</strong>，新增章节重排后续编号。任何过程信息、决策日志、迁移历史<em>不进本文</em>。
+      </p>
+      <p>
+        AI 协作不替代这些规则，<strong>它放大它们的重要性</strong>——因为 AI 写代码的速度让无纪律的代码更快地变成债务。
+      </p>
+    </div>
+
+    <!-- TOC -->
+    <div class="toc">
+      <h3>目录</h3>
+      <ol>
+        <li><span class="tnum">§0</span><a href="#s0">总则</a></li>
+        <li><span class="tnum">§1</span><a href="#s1">复杂度</a></li>
+        <li><span class="tnum">§2</span><a href="#s2">结构</a></li>
+        <li><span class="tnum">§3</span><a href="#s3">函数与状态</a></li>
+        <li><span class="tnum">§4</span><a href="#s4">接口契约</a></li>
+        <li><span class="tnum">§5</span><a href="#s5">数据演进</a></li>
+        <li><span class="tnum">§6</span><a href="#s6">测试</a></li>
+        <li><span class="tnum">§7</span><a href="#s7">可观察性</a></li>
+        <li><span class="tnum">§8</span><a href="#s8">命名与可读性</a></li>
+        <li><span class="tnum">§9</span><a href="#s9">AI 协作</a></li>
+        <li><span class="tnum">§10</span><a href="#s10">本规范元规则</a></li>
+        <li><span class="tnum">A</span><a href="#appA">附录 · 黑词翻译表</a></li>
+        <li><span class="tnum">B</span><a href="#appB">附录 · AI-checkable lints</a></li>
+        <li><span class="tnum">C</span><a href="#appC">附录 · 蒸馏来源</a></li>
+      </ol>
+    </div>
+  </header>
+
+  <!-- ─── §0 总则 ─── -->
+  <section class="spec" id="s0">
+    <div class="sec-eyebrow">§ 0 · 总则</div>
+    <h2>总则</h2>
+    <p class="sec-intro">本节定义本规范的适用范围、术语层级、与本规范本身相关的元约定。</p>
+
+    <div class="rule">
+      <span class="rid">§ 0.1</span>
+      <p class="statement">本规范适用于<em>任何被人或被 AI 修改的代码库</em>。</p>
+      <p class="rationale">不分语言、不分平台、不分规模。代码一旦会被第二个人或一次 AI 修改读取，就进入了本规范的作用域。</p>
+    </div>
+
+    <div class="rule">
+      <span class="rid">§ 0.2</span>
+      <p class="statement">规则之间冲突时，前置章节优先；同章节内，编号小者优先。</p>
+      <p class="rationale">提供唯一可裁决路径。冲突若无法用本规则判定，必须先修订规范再继续。</p>
+    </div>
+
+    <div class="rule">
+      <span class="rid">§ 0.3</span>
+      <p class="statement">所有规则<em>必须</em>能在 30 秒内用自然语言向新手解释清楚。</p>
+      <p class="rationale">解释不清的规则是定义不清的规则。任何被发现解释超过 30 秒的规则，<strong>必须重写或删除</strong>。</p>
+    </div>
+  </section>
+
+  <!-- ─── §1 复杂度 ─── -->
+  <section class="spec" id="s1">
+    <div class="sec-eyebrow">§ 1 · 复杂度</div>
+    <h2>复杂度</h2>
+    <p class="sec-intro">所有可被严肃讨论的"软件质量"问题最终都汇到复杂度管理。本节定义对复杂度的态度。</p>
+
+    <div class="rule">
+      <span class="rid">§ 1.1</span>
+      <p class="statement">禁止为不存在的需求写代码。</p>
+      <p class="rationale">"以备将来需要"是引入复杂度最常见的借口。需要出现时再写。</p>
+      <div class="example bad"><span class="label">反例</span>给只有一种用户类型的系统加 <code>UserRoleStrategy</code> 抽象类，理由是"将来可能有第二种用户"。</div>
+    </div>
+
+    <div class="rule">
+      <span class="rid">§ 1.2</span>
+      <p class="statement">重要 design 必须有<em>至少两个</em>完全不同的方案对比后再选定。</p>
+      <p class="rationale">单一方案没有比较项，无法判断好坏。强制比较暴露隐藏的取舍。</p>
+    </div>
+
+    <div class="rule">
+      <span class="rid">§ 1.3</span>
+      <p class="statement">模块的<em>界面必须比实现简单</em>。</p>
+      <p class="rationale">界面复杂的模块是"浅模块"——增加了认知负载却没掩盖任何东西。把复杂度放进实现，让调用方只看简单界面。</p>
+      <div class="example bad"><span class="label">反例</span>暴露 30 个参数的"通用"函数，每个调用方只用其中 3 个。</div>
+    </div>
+
+    <div class="rule">
+      <span class="rid">§ 1.4</span>
+      <p class="statement">应当优先<em>把错误状态重定义为正常情况</em>，而非增加错误处理代码。</p>
+      <p class="rationale">最少代码 = 最少错误。能用类型系统消除的错误不要靠 if 判断；能用 default 兜住的边界不要抛异常。</p>
+      <div class="example good"><span class="label">正例</span>用 <code>List&lt;T&gt;</code> + 空列表代替 <code>List&lt;T&gt; | null</code>。所有"是否为空"的检查从此消失。</div>
+    </div>
+
+    <div class="rule">
+      <span class="rid">§ 1.5</span>
+      <p class="statement">单个函数不允许超过 70 行。</p>
+      <p class="rationale">超过 70 行意味着需要滚动才能读完，意味着多个职责被塞进一个函数。机械上限是反复出现的有效约束（NASA Power of Ten、TigerStyle 同条）。</p>
+    </div>
+
+    <div class="rule">
+      <span class="rid">§ 1.6</span>
+      <p class="statement">禁止在生产代码中使用递归。</p>
+      <p class="rationale">递归的栈深度无界，等同于把可观察性交给运行时。所有"递归"问题可改为显式循环 + 显式栈结构，可观察、可中断、可限界。</p>
+    </div>
+  </section>
+
+  <!-- ─── §2 结构 ─── -->
+  <section class="spec" id="s2">
+    <div class="sec-eyebrow">§ 2 · 结构</div>
+    <h2>结构</h2>
+    <p class="sec-intro">模块如何切分、如何依赖、如何分层。这是大多数大问题的根。</p>
+
+    <div class="rule">
+      <span class="rid">§ 2.1</span>
+      <p class="statement">每个模块的职责<em>必须能一句话讲完</em>。</p>
+      <p class="rationale">讲不完一句话意味着模块同时承担了多个职责。讲完的话里不允许出现"并且"或"以及"。</p>
+    </div>
+
+    <div class="rule">
+      <span class="rid">§ 2.2</span>
+      <p class="statement">依赖关系图必须是 DAG。<em>禁止环。</em></p>
+      <p class="rationale">环意味着两个模块焊死成一个。环上的任何改动都会传播到环上所有模块。</p>
+    </div>
+
+    <div class="rule">
+      <span class="rid">§ 2.3</span>
+      <p class="statement">业务逻辑、数据存取、对外接口<em>必须分层放置</em>。</p>
+      <p class="rationale">三者变化频率不同、原因不同、受众不同。强制分层让"改 UI 不动 DB"成为结构保证而非自律。</p>
+    </div>
+
+    <div class="rule">
+      <span class="rid">§ 2.4</span>
+      <p class="statement">调用<em>只能从高层到低层</em>，禁止反向、禁止跨层。</p>
+      <p class="rationale">反向调用是环的入口。跨层调用是绕过中间层的耦合。两者都让分层失效。</p>
+    </div>
+
+    <div class="rule">
+      <span class="rid">§ 2.5</span>
+      <p class="statement">跨模块通信必须经过<em>显式声明的接口</em>。</p>
+      <p class="rationale">禁止"我知道那边有个全局变量我直接读"。所有跨模块依赖必须在接口层面留下痕迹。</p>
+    </div>
+
+    <div class="rule">
+      <span class="rid">§ 2.6</span>
+      <p class="statement">"想要什么"与"现在怎样"必须分开存储与传输。</p>
+      <p class="rationale">desired state 与 actual state 混在一起会让"是用户改的"与"是系统反映的"无法区分。K8s 的 spec / status 分离是这条规则的工业级体现。</p>
+    </div>
+  </section>
+
+  <!-- ─── §3 函数与状态 ─── -->
+  <section class="spec" id="s3">
+    <div class="sec-eyebrow">§ 3 · 函数与状态</div>
+    <h2>函数与状态</h2>
+    <p class="sec-intro">核心一条性质——同样的输入永远同样的输出——在不同颗粒度上叫幂等、纯函数、可重放、可复制。本节定义它的最小实现要求。</p>
+
+    <div class="rule">
+      <span class="rid">§ 3.1</span>
+      <p class="statement">函数的输出<em>必须仅由其参数决定</em>。</p>
+      <p class="rationale">同样输入同样输出是测试、重放、缓存、复制、调试的基石。违反这一条的函数等同于把可靠性交给运气。</p>
+    </div>
+
+    <div class="rule">
+      <span class="rid">§ 3.2</span>
+      <p class="statement">函数禁止在内部读取时间、随机数、当前用户、环境变量、全局变量、外部 IO。</p>
+      <p class="rationale">上述项必须作为参数显式传入。</p>
+      <div class="example bad"><span class="label">反例</span>函数内部直接调 <code>Date.now()</code> 或 <code>process.env.X</code>。</div>
+      <div class="example good"><span class="label">正例</span>把 <code>now: Timestamp</code> 和 <code>config: Config</code> 作为参数传入。</div>
+    </div>
+
+    <div class="rule">
+      <span class="rid">§ 3.3</span>
+      <p class="statement">同一份输入序列<em>必须</em>能在任何机器、任何时间重放出同一份输出。</p>
+      <p class="rationale">这条性质在不同尺度上对应：单次操作 → 幂等；重启进程 → 崩溃恢复；多个副本 → 状态机复制；模拟器 → 决定性测试。四件事是同一条性质的不同颗粒度表达。</p>
+    </div>
+
+    <div class="rule">
+      <span class="rid">§ 3.4</span>
+      <p class="statement">状态变更必须有<em>唯一显式入口</em>。</p>
+      <p class="rationale">同一个状态被三个地方改 = 调试三倍工作量。所有变更走同一入口让 audit、validation、observability 都可在该入口集中实现。</p>
+    </div>
+
+    <div class="rule">
+      <span class="rid">§ 3.5</span>
+      <p class="statement">副作用与纯计算<em>必须分开</em>。</p>
+      <p class="rationale">混在一起的函数无法被测试、无法被复用、无法被推理。把决策（纯）和执行（副作用）分开是设计的基本动作。</p>
+    </div>
+  </section>
+
+  <!-- ─── §4 接口契约 ─── -->
+  <section class="spec" id="s4">
+    <div class="sec-eyebrow">§ 4 · 接口契约</div>
+    <h2>接口契约</h2>
+    <p class="sec-intro">接口是模块之间的合同。合同没写的事情，调用方一定会用错。</p>
+
+    <div class="rule">
+      <span class="rid">§ 4.1</span>
+      <p class="statement">接口必须显式声明<em>输入、输出、错误</em>三件事。</p>
+      <p class="rationale">缺一不可。错误若未列出，调用方会假设"不会失败"，bug 出来时责任无法划分。</p>
+    </div>
+
+    <div class="rule">
+      <span class="rid">§ 4.2</span>
+      <p class="statement">字段必须显式标注 required 或 optional。<em>禁止中间态。</em></p>
+      <p class="rationale">"看情况"的字段是不存在的字段。要么读者必须假设它在，要么读者必须假设它可能不在——没有第三种。</p>
+    </div>
+
+    <div class="rule">
+      <span class="rid">§ 4.3</span>
+      <p class="statement">错误<em>必须作为返回值的一种</em>，禁止 swallow，禁止默默 return null。</p>
+      <p class="rationale">被吞掉的错误会以最贵的方式重新出现。把错误升格为返回值意味着调用方无法忽略它——类型系统强制它必须 handle。</p>
+    </div>
+
+    <div class="rule">
+      <span class="rid">§ 4.4</span>
+      <p class="statement">所有副作用接口<em>必须幂等</em>——同一输入多次执行产出同一结果。</p>
+      <p class="rationale">网络不可靠，客户端必须能安全重试。HTTP <code>PUT</code> / <code>DELETE</code> 天生幂等；<code>POST</code> 必须接受 idempotency key。</p>
+    </div>
+
+    <div class="rule">
+      <span class="rid">§ 4.5</span>
+      <p class="statement">接口变更<em>必须</em>遵循 add-first、deprecate-second、drop-last。</p>
+      <p class="rationale">不允许一次变更同时新增字段与删除旧字段。中间必须有"双轨期"，让所有调用方完成迁移。</p>
+    </div>
+
+    <div class="rule">
+      <span class="rid">§ 4.6</span>
+      <p class="statement">接口失败重试<em>必须</em>配合指数退避 + jitter。</p>
+      <p class="rationale">同步重试是 thundering herd 的源头——所有客户端同时打恢复中的服务器，把它再打死一次。指数退避加随机抖动是唯一安全的策略。</p>
+    </div>
+
+    <div class="rule">
+      <span class="rid">§ 4.7</span>
+      <p class="statement">枚举字段<em>必须用字符串</em>而非整数或布尔。</p>
+      <p class="rationale">字符串枚举可加新值不破坏旧读者；整数枚举的语义会随顺序漂移；布尔无法扩展为三态以上。</p>
+    </div>
+  </section>
+
+  <!-- ─── §5 数据演进 ─── -->
+  <section class="spec" id="s5">
+    <div class="sec-eyebrow">§ 5 · 数据演进</div>
+    <h2>数据演进</h2>
+    <p class="sec-intro">改一张活的表跟改一段死的代码完全不同。数据有时间维度，规则也必须有。</p>
+
+    <div class="rule">
+      <span class="rid">§ 5.1</span>
+      <p class="statement">schema 变更<em>必须遵循 add-then-drop 模式</em>，禁止 rename-in-place。</p>
+      <p class="rationale">rename 是不可分割的破坏性操作；add + dual-write + switch + drop 是可分阶段、可观察、可回退的版本。</p>
+    </div>
+
+    <div class="rule">
+      <span class="rid">§ 5.2</span>
+      <p class="statement">读路径与写路径<em>禁止</em>在同一次部署中同时切换。</p>
+      <p class="rationale">同时切就丧失了"已经在用旧路径的客户端"的观察窗口。任何不一致都无法回滚。</p>
+    </div>
+
+    <div class="rule">
+      <span class="rid">§ 5.3</span>
+      <p class="statement">每个 migration<em>必须</em>是幂等的，可重复执行得到同一结果。</p>
+      <p class="rationale">中断后必须能重启。所有 <code>ALTER</code> 必须加 <code>IF NOT EXISTS</code>，所有 <code>UPDATE</code> 必须有跳过已迁移行的 WHERE。</p>
+    </div>
+
+    <div class="rule">
+      <span class="rid">§ 5.4</span>
+      <p class="statement">每个 migration<em>必须有显式的回退路径</em>。</p>
+      <p class="rationale">回退 SQL 进 PR 描述，或单独的 <code>.down.sql</code> 文件。如果回退会丢数据，必须在 PR 中明确说明并经审批。</p>
+    </div>
+
+    <div class="rule">
+      <span class="rid">§ 5.5</span>
+      <p class="statement">已发布的字段名<em>禁止</em>被重新使用。</p>
+      <p class="rationale">字段 X 删除后，半年内不允许再叫 X——历史数据、备份、日志、旧客户端可能还在用旧语义。改名换义会让 audit 永久错乱。</p>
+    </div>
+
+    <div class="rule">
+      <span class="rid">§ 5.6</span>
+      <p class="statement">dual-write 期间<em>必须</em>有一致性验证机制。</p>
+      <p class="rationale">同时写新旧两套不等于两套一致。必须有自动对比（Stripe Scientist 风格的 dual-read 比较），任何不一致立即告警。</p>
+    </div>
+  </section>
+
+  <!-- ─── §6 测试 ─── -->
+  <section class="spec" id="s6">
+    <div class="sec-eyebrow">§ 6 · 测试</div>
+    <h2>测试</h2>
+    <p class="sec-intro">测试不是质检员，是另一份描述系统的代码。本节定义测试与代码同等公民意味着什么。</p>
+
+    <div class="rule">
+      <span class="rid">§ 6.1</span>
+      <p class="statement">测试与代码<em>必须在同一 PR 中提交</em>。</p>
+      <p class="rationale">"测试后面补"等同于"测试不会补"。把测试从主流程剥离即剥离了它的存在。</p>
+    </div>
+
+    <div class="rule">
+      <span class="rid">§ 6.2</span>
+      <p class="statement">每个 bug fix<em>必须先有一个能重现该 bug 的测试</em>。</p>
+      <p class="rationale">没有 reproducing test 的 fix 等同于"我相信我修好了"。测试存在意味着这个 bug 永远不再回归。</p>
+    </div>
+
+    <div class="rule">
+      <span class="rid">§ 6.3</span>
+      <p class="statement">测试<em>必须能在隔离环境中跑通</em>，禁止依赖外部网络、生产服务、真实时间。</p>
+      <p class="rationale">依赖外部环境的测试是"运气测试"。测试必须可以在飞机上、断网下、随便哪台开发机上跑出同一结果。</p>
+    </div>
+
+    <div class="rule">
+      <span class="rid">§ 6.4</span>
+      <p class="statement">重要不变量<em>必须以断言形式入代码</em>，仅入文档不算。</p>
+      <p class="rationale">文档不会跑。断言每次执行都验证一次——这是把 mental model 写下来的最小代价方式。</p>
+    </div>
+
+    <div class="rule">
+      <span class="rid">§ 6.5</span>
+      <p class="statement">故障情况（OOM、超时、断网、磁盘错误）<em>必须可人为制造</em>并被测试覆盖。</p>
+      <p class="rationale">不能被制造的故障等同于不存在的代码路径。必须有 fault injection 机制让测试能精准触发任意失败点。</p>
+    </div>
+
+    <div class="rule">
+      <span class="rid">§ 6.6</span>
+      <p class="statement">测试<em>不允许只覆盖 happy path</em>。</p>
+      <p class="rationale">边界、空值、最大值、并发竞争、错误传播——每条都必须有显式测试。覆盖率 ≠ 测试质量，但覆盖率 0 = 测试缺失。</p>
+    </div>
+  </section>
+
+  <!-- ─── §7 可观察性 ─── -->
+  <section class="spec" id="s7">
+    <div class="sec-eyebrow">§ 7 · 可观察性</div>
+    <h2>可观察性</h2>
+    <p class="sec-intro">出错时能否定位是设计的属性，不是事后能加的特性。</p>
+
+    <div class="rule">
+      <span class="rid">§ 7.1</span>
+      <p class="statement">每次重要状态变更<em>必须留下不可篡改的记录</em>——时间、操作者、前值、后值。</p>
+      <p class="rationale">"昨天是谁改的？" 这个问题在事故中价值无限。audit 不是合规要求，是调试基础。</p>
+    </div>
+
+    <div class="rule">
+      <span class="rid">§ 7.2</span>
+      <p class="statement">每次失败<em>必须可被唯一定位到代码点</em>。</p>
+      <p class="rationale">"操作失败"这种错误信息等同于没有错误信息。每个失败必须携带足以让人在 5 秒内找到对应代码的信息。</p>
+    </div>
+
+    <div class="rule">
+      <span class="rid">§ 7.3</span>
+      <p class="statement">日志、metrics、trace 三者<em>必须并行存在</em>，禁止互相替代。</p>
+      <p class="rationale">日志答"发生了什么"，metrics 答"发生频率多高"，trace 答"经过了哪些组件"。三个问题需要三种工具，少一个就有调试盲区。</p>
+    </div>
+
+    <div class="rule">
+      <span class="rid">§ 7.4</span>
+      <p class="statement">系统中流转的实体<em>必须有稳定唯一标识</em>，且标识必须随实体在所有日志、metrics、trace 中出现。</p>
+      <p class="rationale">没有 ID 串起来的多份观察数据等同于没有数据。一个请求 ID 应能让你在三套工具里复原它的完整轨迹。</p>
+    </div>
+  </section>
+
+  <!-- ─── §8 命名与可读性 ─── -->
+  <section class="spec" id="s8">
+    <div class="sec-eyebrow">§ 8 · 命名与可读性</div>
+    <h2>命名与可读性</h2>
+    <p class="sec-intro">代码被读的次数远多于被写。所有"写起来爽"的优化是错的目标。</p>
+
+    <div class="rule">
+      <span class="rid">§ 8.1</span>
+      <p class="statement">命名<em>必须为读者优化</em>，禁止为作者优化。</p>
+      <p class="rationale">写代码 1 次、读代码 100 次。少打几个字符省下的几秒，换给读者每次多花几分钟，是负杠杆。</p>
+    </div>
+
+    <div class="rule">
+      <span class="rid">§ 8.2</span>
+      <p class="statement">禁止缩写。<em>grep 不到的命名不算命名。</em></p>
+      <p class="rationale"><code>req</code> 既可能是 request 也可能是 require，跨越十年代码库后含义彻底丢失。<code>request</code> 永远只意味着 request。</p>
+    </div>
+
+    <div class="rule">
+      <span class="rid">§ 8.3</span>
+      <p class="statement">数值变量<em>必须在名字中携带单位</em>。</p>
+      <p class="rationale"><code>timeout</code> 是 5 秒、5 毫秒还是 5 分钟？<code>timeout_ms</code> 一秒解决。同理 <code>balance_cents</code>、<code>distance_m</code>。</p>
+    </div>
+
+    <div class="rule">
+      <span class="rid">§ 8.4</span>
+      <p class="statement">注释<em>必须解释 why</em>，禁止解释 what。</p>
+      <p class="rationale">解释 what 的注释会与代码漂移；解释 why 的注释揭露了代码本身无法表达的设计理由。</p>
+      <div class="example bad"><span class="label">反例</span><code>// 把 i 加 1</code></div>
+      <div class="example good"><span class="label">正例</span><code>// 这里 +1 是因为 Stripe 的批次接口从 1 开始计数，我们从 0 开始</code></div>
+    </div>
+
+    <div class="rule">
+      <span class="rid">§ 8.5</span>
+      <p class="statement">每个模块顶部<em>必须有一句话描述</em>它做什么。</p>
+      <p class="rationale">这句话同时是 §2.1（职责一句话讲完）的可执行体现。讲不完的模块在这一步就会卡住。</p>
+    </div>
+  </section>
+
+  <!-- ─── §9 AI 协作 ─── -->
+  <section class="spec" id="s9">
+    <div class="sec-eyebrow">§ 9 · AI 协作</div>
+    <h2>AI 协作</h2>
+    <p class="sec-intro">本节定义人与 AI 之间的工作边界。AI 不替代以上规则——它放大它们的重要性。</p>
+
+    <div class="rule">
+      <span class="rid">§ 9.1</span>
+      <p class="statement">架构决策、接口签名、不变量定义、最终验证<em>禁止外包给 AI</em>。</p>
+      <p class="rationale">这四件事需要对系统的整体性认知和人对问题的领域判断。把它们外包是把系统的"形状"交给一个不了解形状的协作者来定。</p>
+    </div>
+
+    <div class="rule">
+      <span class="rid">§ 9.2</span>
+      <p class="statement">实现细节、命名收尾、循环边界、样板代码、可读性改进<em>应当交给 AI</em>。</p>
+      <p class="rationale">AI 在"在画好的盒子里把它填满"上比人快十倍。人不应该和 AI 比拼这些事的速度。</p>
+    </div>
+
+    <div class="rule">
+      <span class="rid">§ 9.3</span>
+      <p class="statement">每次 AI 任务请求<em>必须显式包含</em>：所在模块、所在层、接口签名、不变量。</p>
+      <p class="rationale">缺一项 AI 都会自由发挥。模糊 prompt 导致的"AI 写得不对"几乎全部源于这一步缺失。</p>
+    </div>
+
+    <div class="rule">
+      <span class="rid">§ 9.4</span>
+      <p class="statement">AI 输出的代码<em>必须经过人验证</em>才算完成。</p>
+      <p class="rationale">类型检查、语法检查、AI 自我评分都不算验证。验证 = 把它跑起来看是否真的能用。这一步禁止外包给 AI 自己。</p>
+    </div>
+
+    <div class="rule">
+      <span class="rid">§ 9.5</span>
+      <p class="statement">Context 是有限资源，<em>必须精挑高信号 token</em>。</p>
+      <p class="rationale">把整个 codebase 塞进 context 等同于稀释关键信号。AI 需要"代码的架构"远多于"代码的实现"——给它精选的接口、签名、相关片段，而非整个文件。</p>
+    </div>
+
+    <div class="rule">
+      <span class="rid">§ 9.6</span>
+      <p class="statement">测试任务<em>必须由人列不变量，由 AI 生成具体用例</em>。</p>
+      <p class="rationale">不变量是对系统正确性的人类判断；用例是对不变量的机械展开。前者不能外包，后者必须外包。</p>
+    </div>
+
+    <div class="rule">
+      <span class="rid">§ 9.7</span>
+      <p class="statement">提供给 AI 的工具集<em>必须遵循 poka-yoke 原则</em>：参数清晰、不重叠、最小集合。</p>
+      <p class="rationale">"人无法分辨该用哪个工具时，AI 也分不出"。工具集冗余等同于让 AI 在调用层就开始混乱。</p>
+    </div>
+
+    <div class="rule">
+      <span class="rid">§ 9.8</span>
+      <p class="statement">长任务<em>应当</em>用 sub-agent 隔离上下文，主 agent 只接收摘要。</p>
+      <p class="rationale">让一个 agent 同时持有所有细节会迅速塞满 context。专门的 sub-agent 在小窗口里完成任务、返回 1-2k token 的汇总，是规模化 agent 协作的唯一已知有效模式。</p>
+    </div>
+  </section>
+
+  <!-- ─── §10 元规则 ─── -->
+  <section class="spec" id="s10">
+    <div class="sec-eyebrow">§ 10 · 元规则</div>
+    <h2>本规范元规则</h2>
+    <p class="sec-intro">本节定义本规范本身如何演进。规范也是代码，也需要纪律。</p>
+
+    <div class="rule">
+      <span class="rid">§ 10.1</span>
+      <p class="statement">本规范<em>必须只描述目标状态</em>，禁止描述过程、历史、迁移路径。</p>
+      <p class="rationale">过程信息进 progress doc；历史进 git log；迁移路径进迁移文档。规范是契约，契约不带时间维度。</p>
+    </div>
+
+    <div class="rule">
+      <span class="rid">§ 10.2</span>
+      <p class="statement">章节编号<em>永久稳定</em>，新增章节必须按位置插入并重排后续编号。</p>
+      <p class="rationale">"§4.3" 是被外部文档、代码注释、PR 评论引用的稳定坐标。编号跳号 = 规范衰减的视觉信号。</p>
+    </div>
+
+    <div class="rule">
+      <span class="rid">§ 10.3</span>
+      <p class="statement">任何<em>不能 30 秒用大白话讲完</em>的规则必须重写或删除。</p>
+      <p class="rationale">解释不清的规则是定义不清的规则。30 秒上限强制规则在写下时就完成简化。</p>
+    </div>
+
+    <div class="rule">
+      <span class="rid">§ 10.4</span>
+      <p class="statement">应当为每条规则提供<em>至少一条 AI-checkable lint</em>（grep / 静态分析可执行）。</p>
+      <p class="rationale">不能被机器检查的规则会被悄悄违反。lint 把规则从"人的纪律"变成"系统的边界"。详见附录 B。</p>
+    </div>
+
+    <div class="rule">
+      <span class="rid">§ 10.5</span>
+      <p class="statement">规则数量<em>不应超过 60 条</em>。</p>
+      <p class="rationale">超过 60 条的规范没人会读完，没读完的规范等于没规范。增加一条规则时必须考虑能否合并或删除另一条。</p>
+    </div>
+  </section>
+
+  <!-- ─── 附录 A · 黑词翻译 ─── -->
+  <section class="appendix" id="appA">
+    <div class="sec-eyebrow">附录 A</div>
+    <h2>黑词翻译表</h2>
+    <p class="sec-intro">领域里很多概念其实是同一条性质在不同颗粒度上换了名字。识破黑词节省大量学习成本，也让 §3.3 的"重放相当"在脑中明确连成一条线。</p>
+
+    <table class="translation">
+      <tr><td>Idempotency · 幂等</td><td>做几次和做一次结果一样</td></tr>
+      <tr><td>Pure function · 纯函数</td><td>同样输入永远同样输出，不偷看环境</td></tr>
+      <tr><td>Replicated state machine</td><td>几个副本跑同一个函数</td></tr>
+      <tr><td>Deterministic simulation testing</td><td>同一份种子重放出同样的故障序列</td></tr>
+      <tr><td>WAL crash recovery</td><td>同一份日志重放出同样的状态</td></tr>
+      <tr><td>Consensus · Paxos · Raft · VSR</td><td>几个副本同意输入的顺序</td></tr>
+      <tr><td>Cache · Memoization · CDN · Materialized view · JIT</td><td>算过的别重算</td></tr>
+      <tr><td>Mutex · Semaphore · MVCC · Lock · Transaction</td><td>几个人想动同一个东西怎么排队</td></tr>
+      <tr><td>Pointer · Reference · URL · DNS · UUID · Foreign key · Handle</td><td>不告诉你东西本身，告诉你怎么找</td></tr>
+      <tr><td>Sharding · Partitioning · Hash ring</td><td>东西太多放不下，分开放</td></tr>
+      <tr><td>Eventual consistency · CRDT · Gossip · Anti-entropy</td><td>大家最后会一致</td></tr>
+      <tr><td>Circuit breaker · Backoff · Bulkhead · Retry</td><td>一直失败就别再试了 / 失败要慢慢退</td></tr>
+      <tr><td>Microservices · SOA · Serverless</td><td>一个进程拆成几个进程</td></tr>
+      <tr><td>Spec / Status separation</td><td>"想要什么"和"现在怎样"分开放</td></tr>
+      <tr><td>Optimistic concurrency · ETag · ResourceVersion</td><td>不加锁，靠重试和版本号</td></tr>
+      <tr><td>Status conditions pattern</td><td>用条件列表代替单一状态码</td></tr>
+      <tr><td>RAG · Vector DB · Embedding · Retrieval</td><td>查资料再回答</td></tr>
+      <tr><td>Context engineering</td><td>精挑给 AI 看的东西</td></tr>
+      <tr><td>Agent · Workflow · Orchestrator-worker</td><td>让模型多做几步</td></tr>
+      <tr><td>Tool use · Function calling · ACI</td><td>给模型几个按钮按</td></tr>
+      <tr><td>ACID · Two-phase commit</td><td>要么全做要么全不做</td></tr>
+      <tr><td>Reproducible build</td><td>同一份代码编出同一个二进制</td></tr>
+      <tr><td>Software 2.0</td><td>不写程序，写约束和目标，让模型搜出程序</td></tr>
+    </table>
+
+    <p style="margin-top: 32px; font-size: 14px; color: var(--text-soft); line-height: 1.7;">
+      区分真精确术语与装精确黑词的方法：<strong style="color: var(--text);">能不能 30 秒用大白话讲完它指什么</strong>。讲不完的，多半只是给一个旧概念换了个能写进简历的新词。
+    </p>
+  </section>
+
+  <!-- ─── 附录 B · AI-checkable lints ─── -->
+  <section class="appendix" id="appB">
+    <div class="sec-eyebrow">附录 B</div>
+    <h2>AI-checkable lints</h2>
+    <p class="sec-intro">本规范的部分规则可通过 grep / 静态分析机械检查。下列模式可直接接入 pre-commit hook 或 CI。</p>
+
+    <div class="lint-block">
+      <div class="lhead">§ 1.5 · 函数 ≤ 70 行</div>
+      <p class="ldesc">扫描所有函数体超过 70 行的定义。具体实现因语言而异，AST 工具最准。</p>
+      <code>awk '/^function|^def|^fn /{n=NR} NR-n &gt; 70 {print FILENAME":"n}' **/*</code>
+    </div>
+
+    <div class="lint-block">
+      <div class="lhead">§ 3.2 · 禁止函数体内直读时间 / 随机</div>
+      <p class="ldesc">扫描在函数体（非参数默认值）内调用 wall-clock 或随机源。</p>
+      <code>grep -rnE '\b(Date\.now|new Date\(\)|Math\.random|time\.time\(\)|datetime\.now\(\))' src/</code>
+    </div>
+
+    <div class="lint-block">
+      <div class="lhead">§ 4.3 · 禁止 swallow 错误</div>
+      <p class="ldesc">扫描空 catch 块。</p>
+      <code>grep -rnzE 'catch[^{]*\{\s*\}' src/</code>
+    </div>
+
+    <div class="lint-block">
+      <div class="lhead">§ 5.3 · migration 必须幂等</div>
+      <p class="ldesc">扫描 sql/migrations/ 下不带 IF [NOT] EXISTS 的 ALTER / CREATE。</p>
+      <code>grep -rnE '^(ALTER|CREATE)' sql/migrations/ | grep -v 'IF NOT EXISTS\|IF EXISTS'</code>
+    </div>
+
+    <div class="lint-block">
+      <div class="lhead">§ 8.2 · 禁止缩写命名</div>
+      <p class="ldesc">扫描常见短命名（启发式，需要项目调整）。</p>
+      <code>grep -rnE '\b(req|res|tmp|cfg|usr|ctx|val|tbl|hdr|hndlr|mgr)\b' src/</code>
+    </div>
+
+    <div class="lint-block">
+      <div class="lhead">§ 8.3 · 数值变量带单位</div>
+      <p class="ldesc">扫描没有单位后缀的 timeout / interval / size。</p>
+      <code>grep -rnE '\b(timeout|interval|delay|size)\s*[:=]' src/ | grep -vE '_(ms|s|us|ns|bytes|kb|mb)\b'</code>
+    </div>
+
+    <div class="lint-block">
+      <div class="lhead">§ 10.2 · 章节编号无 gap</div>
+      <p class="ldesc">扫描本规范自身的编号连续性。</p>
+      <code>grep -oE '§ [0-9]+\.[0-9]+' the-engineering-spec.html | sort -u</code>
+    </div>
+  </section>
+
+  <!-- ─── 附录 C · 来源 ─── -->
+  <section class="appendix" id="appC">
+    <div class="sec-eyebrow">附录 C</div>
+    <h2>蒸馏来源</h2>
+    <p class="sec-intro">本规范的每一条规则都来源于以下十二份资料的某一条或几条。规则的标号与来源不一一对应——多数规则是多份资料的交集。</p>
+
+    <div class="source-list">
+      <div class="source">
+        <span class="stitle">A Philosophy of Software Design</span>
+        <span class="sauthor">John Ousterhout</span>
+        <p class="sweight">§1（复杂度根本立场）、§2.1（一句话职责）、§1.3（深模块）、§1.4（define errors out of existence）</p>
+      </div>
+      <div class="source">
+        <span class="stitle">TIGER_STYLE.md</span>
+        <span class="sauthor">TigerBeetle</span>
+        <p class="sweight">§1.5（70 行）、§1.6（no recursion）、§6.4（断言入代码）、§8（命名学几乎全部）</p>
+      </div>
+      <div class="source">
+        <span class="stitle">Building Effective Agents</span>
+        <span class="sauthor">Anthropic Engineering</span>
+        <p class="sweight">§9.1 / §9.2（人-AI 边界）、§9.7（ACI / poka-yoke）、§9.8（sub-agent）</p>
+      </div>
+      <div class="source">
+        <span class="stitle">Effective Context Engineering for AI Agents</span>
+        <span class="sauthor">Anthropic Engineering · 2025</span>
+        <p class="sweight">§9.3（显式 context）、§9.5（context 稀缺）</p>
+      </div>
+      <div class="source">
+        <span class="stitle">Painless Functional Specifications</span>
+        <span class="sauthor">Joel Spolsky</span>
+        <p class="sweight">§10（spec 元规则）、§0（spec 作为契约）</p>
+      </div>
+      <div class="source">
+        <span class="stitle">The Twelve-Factor App</span>
+        <span class="sauthor">Adam Wiggins</span>
+        <p class="sweight">§2.3（分层）、§3.2（不偷读环境）、§7（observability）</p>
+      </div>
+      <div class="source">
+        <span class="stitle">K8s API Conventions</span>
+        <span class="sauthor">kubernetes/community</span>
+        <p class="sweight">§2.6（spec/status 分离）、§4.1 / §4.2（接口显式）、§4.7（字符串枚举）、§7.4（稳定 ID）</p>
+      </div>
+      <div class="source">
+        <span class="stitle">Online Migrations at Scale</span>
+        <span class="sauthor">Stripe Blog</span>
+        <p class="sweight">§5.1（add-then-drop）、§5.2（读写不同时切）、§5.6（dual-write 验证）</p>
+      </div>
+      <div class="source">
+        <span class="stitle">Designing Robust APIs (Idempotency)</span>
+        <span class="sauthor">Stripe Blog</span>
+        <p class="sweight">§4.4（幂等）、§4.6（指数退避 + jitter）</p>
+      </div>
+      <div class="source">
+        <span class="stitle">How SQLite Is Tested</span>
+        <span class="sauthor">sqlite.org/testing.html</span>
+        <p class="sweight">§6.1 / §6.5 / §6.6（测试同等公民、fault injection、覆盖完整性）</p>
+      </div>
+      <div class="source">
+        <span class="stitle">Is Something Bugging You?</span>
+        <span class="sauthor">Will Wilson · Antithesis</span>
+        <p class="sweight">§3.3（重放相当作为核心性质）、§6.5（决定性故障注入）</p>
+      </div>
+      <div class="source">
+        <span class="stitle">Using LLMs to Help Write Code · Software 2.0 · Aider Repo Map</span>
+        <span class="sauthor">Simon Willison · Karpathy · Paul Gauthier</span>
+        <p class="sweight">§9 整节的实践基础，特别是 §9.4（人验证不可外包）、§9.5（结构性压缩）</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- ─── footer ─── -->
+  <footer>
+    <p class="closing">
+      <em>好工程是结构化的纪律</em>。<br>
+      AI 时代多了一个新维度——<em>对模型可见的纪律</em>。<br>
+      这份规范是两者的交集。
+    </p>
+    <div class="stamp">THE ENGINEERING SPEC · v1 · 五十条规则 · 永久稳定</div>
+  </footer>
+
+</div>
+
+</body>
+</html>

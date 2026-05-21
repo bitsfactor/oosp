@@ -81,7 +81,7 @@
 ## 10. 命名与可读
 
 - 为读者写,禁止缩写;数值带单位(timeout_ms);注释只解释为什么。
-- 模块和类顶部写一句话职责加使用示例,改动同步更新;禁止 emoji。
+- 模块和类顶部写一句话职责加使用示例,改动同步更新。
 
 ## 11. 可观测
 
@@ -101,7 +101,7 @@
 
 ## 14. 强制执行(钩子)
 
-必须接入提交前钩子加 CI:禁内部读时间随机、禁空 catch、缩写检查、单位检查、emoji 检查、迁移幂等、全测试通过、API 公开方法覆盖率达标。
+必须接入提交前钩子加 CI:禁内部读时间随机、禁空 catch、缩写检查、单位检查、迁移幂等、全测试通过、API 公开方法覆盖率达标。
 
 ```
 读时间随机  grep -rnE '(Date\.now|new Date\(\)|Math\.random|time\.time\(|currentTimeMillis)' src/
@@ -109,7 +109,6 @@
 迁移幂等   grep -rnE '^(ALTER|CREATE)' migrations/ | grep -v 'IF NOT EXISTS\|IF EXISTS'
 缩写命名   grep -rnE '\b(req|res|tmp|cfg|usr|ctx|val|tbl|hdr|mgr)\b' src/
 数值单位   grep -rnE '\b(timeout|interval|delay|size|balance)\s*[:=]' src/ | grep -vE '_(ms|s|ns|bytes|kb|mb|cents)\b'
-emoji      grep -rnP '[\x{1F000}-\x{1FAFF}\x{2600}-\x{27BF}\x{2B00}-\x{2BFF}]' src/
 ```
 
 AI 读到本节,必须检查项目是否已接入上述钩子与工具,缺则主动提示用户安装并给出步骤,补齐前不得声称达标。
@@ -121,6 +120,6 @@ AI 读到本节,必须检查项目是否已接入上述钩子与工具,缺则主
 - 接口入出错显式;错误是返回值未被吞;有副作用的接口幂等
 - 前端:容器与展示分离,只调 API,禁止 SPA,统一模板,样式不进页面
 - API 公开方法测试覆盖正常加异常;测试与代码同次提交
-- 命名无缩写,数值带单位,无 emoji
+- 命名无缩写,数值带单位
 - 老代码:本次触及的片已迁入规范结构且行为先等价;未往老文件追加业务逻辑
 - 第 14 节钩子齐全(缺失已提示);已真正运行测试

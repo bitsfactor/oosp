@@ -81,7 +81,7 @@ The frontend (Web/App) only calls API, never Business/DataAccess directly.
 ## 10. Naming and readability
 
 - Write for the reader, no abbreviations; numeric variables carry units (timeout_ms); comments explain why only.
-- Each module and class has a one-line responsibility plus a usage example at the top, kept in sync with changes; no emoji.
+- Each module and class has a one-line responsibility plus a usage example at the top, kept in sync with changes.
 
 ## 11. Observability
 
@@ -101,7 +101,7 @@ The frontend (Web/App) only calls API, never Business/DataAccess directly.
 
 ## 14. Enforcement (hooks)
 
-Wire these into a pre-commit hook plus CI: forbid reading time/randomness inside functions, forbid empty catch, abbreviation check, unit check, emoji check, migration idempotency, all tests pass, public-API coverage met.
+Wire these into a pre-commit hook plus CI: forbid reading time/randomness inside functions, forbid empty catch, abbreviation check, unit check, migration idempotency, all tests pass, public-API coverage met.
 
 ```
 read time/random  grep -rnE '(Date\.now|new Date\(\)|Math\.random|time\.time\(|currentTimeMillis)' src/
@@ -109,7 +109,6 @@ empty catch       grep -rnzE 'catch[^{]*\{\s*\}' src/
 migration idem    grep -rnE '^(ALTER|CREATE)' migrations/ | grep -v 'IF NOT EXISTS\|IF EXISTS'
 abbreviations     grep -rnE '\b(req|res|tmp|cfg|usr|ctx|val|tbl|hdr|mgr)\b' src/
 numeric units     grep -rnE '\b(timeout|interval|delay|size|balance)\s*[:=]' src/ | grep -vE '_(ms|s|ns|bytes|kb|mb|cents)\b'
-emoji             grep -rnP '[\x{1F000}-\x{1FAFF}\x{2600}-\x{27BF}\x{2B00}-\x{2BFF}]' src/
 ```
 
 After reading this section the AI must check whether the project has these hooks and tools wired up, prompt the user to install any missing ones with steps, and not claim compliance until they are in place.
@@ -121,6 +120,6 @@ After reading this section the AI must check whether the project has these hooks
 - Interface in/out/errors explicit; errors are return values, not swallowed; side-effecting interfaces idempotent
 - Frontend: container and presentational separated, calls API only, no SPA, shared template, no CSS in pages
 - Public API methods tested for normal and error paths; tests in the same commit as the code
-- No abbreviations, numeric units present, no emoji
+- No abbreviations, numeric units present
 - Legacy: the slice touched is migrated into the standard structure with behavior preserved first; no business logic appended to old files
 - Section 14 hooks and tools present (missing ones flagged); tests actually run

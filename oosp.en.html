@@ -332,7 +332,7 @@ footer .big{font-family:var(--serif);font-style:italic;font-size:18px;color:var(
     <h2>Naming &amp; readability</h2>
     <ul class="rules">
       <li>Write for the reader, <span class="no">no abbreviations</span>; numeric variables carry units (<code>timeout_ms</code>); name by decreasing significance (<code>latency_ms_max</code>); callbacks last, nouns not present participles.</li>
-      <li>Comments explain why only; each module and class has a one-line responsibility plus a usage example at the top, kept in sync with changes; <span class="no">no emoji</span>; lead with the conclusion, then expand, no repeated summary.</li>
+      <li>Comments explain why only; each module and class has a one-line responsibility plus a usage example at the top, kept in sync with changes; lead with the conclusion, then expand, no repeated summary.</li>
     </ul>
   </section>
 
@@ -408,14 +408,13 @@ footer .big{font-family:var(--serif);font-style:italic;font-size:18px;color:var(
     <h2>Enforcement (hooks)</h2>
     <p class="lead">This is where the standard is truly enforced, not relying on human or AI goodwill.</p>
     <ul class="rules">
-      <li>Wire into a pre-commit hook plus CI: forbid reading time/randomness inside functions, forbid empty catch, abbreviation check, unit check, emoji check, migration idempotency, all tests pass, public-API coverage met.</li>
+      <li>Wire into a pre-commit hook plus CI: forbid reading time/randomness inside functions, forbid empty catch, abbreviation check, unit check, migration idempotency, all tests pass, public-API coverage met.</li>
     </ul>
     <pre>read time/random  grep -rnE '(Date\.now|new Date\(\)|Math\.random|time\.time\(|currentTimeMillis)' src/
 empty catch       grep -rnzE 'catch[^{]*\{\s*\}' src/
 migration idem    grep -rnE '^(ALTER|CREATE)' migrations/ | grep -v 'IF NOT EXISTS\|IF EXISTS'
 abbreviations     grep -rnE '\b(req|res|tmp|cfg|usr|ctx|val|tbl|hdr|mgr)\b' src/
-numeric units     grep -rnE '\b(timeout|interval|delay|size|balance)\s*[:=]' src/
-emoji             grep -rnP '[\x{1F000}-\x{1FAFF}\x{2600}-\x{27BF}]' src/</pre>
+numeric units     grep -rnE '\b(timeout|interval|delay|size|balance)\s*[:=]' src/</pre>
     <ul class="rules">
       <li><b>AI rule:</b> after reading this section the AI must check whether the project has these hooks and tools wired up, prompt the user to install any missing ones with steps, and not claim compliance until they are in place — <span class="no">do not skip</span>.</li>
     </ul>
@@ -431,7 +430,7 @@ emoji             grep -rnP '[\x{1F000}-\x{1FAFF}\x{2600}-\x{27BF}]' src/</pre>
       <li>Config from environment variables; processes stateless; logs to stdout</li>
       <li>Frontend: single-responsibility components with container/presentational split, calls API only, props explicit, styles scoped, templates split small</li>
       <li>Invariants encoded as tests; tests in the same commit as the code; public API methods fully covered; error paths covered</li>
-      <li>No abbreviations, numeric units present, comments explain why, class-top notes updated; no emoji throughout</li>
+      <li>No abbreviations, numeric units present, comments explain why, class-top notes updated</li>
       <li>Legacy: the slice touched is migrated into the standard structure with behavior preserved first; no business logic appended to old files</li>
       <li>Section 14 hooks and tools present, missing ones flagged; tests actually run</li>
     </ul>

@@ -357,7 +357,7 @@ footer .big{font-family:var(--serif);font-style:italic;font-size:18px;color:var(
     <h2>命名与可读</h2>
     <ul class="rules">
       <li>为读者写,<span class="no">禁止缩写</span>;数值带单位(<code>timeout_ms</code>);按显著性递减命名(<code>latency_ms_max</code>);回调放末尾,用名词不用现在分词。</li>
-      <li>注释只解释为什么;模块和类顶部写一句话职责加使用示例,改动同步更新;<span class="no">禁止 emoji</span>;文档先结论后展开,不重复总结。</li>
+      <li>注释只解释为什么;模块和类顶部写一句话职责加使用示例,改动同步更新;文档先结论后展开,不重复总结。</li>
     </ul>
   </section>
 
@@ -433,14 +433,13 @@ footer .big{font-family:var(--serif);font-style:italic;font-size:18px;color:var(
     <h2>强制执行(钩子)</h2>
     <p class="lead">这是规范真正被强制的部分,不依赖人或 AI 的自觉。</p>
     <ul class="rules">
-      <li>必须接入提交前钩子加 CI:禁内部读时间随机、禁空 catch、缩写检查、单位检查、emoji 检查、迁移幂等、全测试通过、API 公开方法覆盖率达标。</li>
+      <li>必须接入提交前钩子加 CI:禁内部读时间随机、禁空 catch、缩写检查、单位检查、迁移幂等、全测试通过、API 公开方法覆盖率达标。</li>
     </ul>
     <pre>读时间随机  grep -rnE '(Date\.now|new Date\(\)|Math\.random|time\.time\(|currentTimeMillis)' src/
 空 catch   grep -rnzE 'catch[^{]*\{\s*\}' src/
 迁移幂等   grep -rnE '^(ALTER|CREATE)' migrations/ | grep -v 'IF NOT EXISTS\|IF EXISTS'
 缩写命名   grep -rnE '\b(req|res|tmp|cfg|usr|ctx|val|tbl|hdr|mgr)\b' src/
-数值单位   grep -rnE '\b(timeout|interval|delay|size|balance)\s*[:=]' src/
-emoji      grep -rnP '[\x{1F000}-\x{1FAFF}\x{2600}-\x{27BF}]' src/</pre>
+数值单位   grep -rnE '\b(timeout|interval|delay|size|balance)\s*[:=]' src/</pre>
     <ul class="rules">
       <li><b>AI 执行约定:</b>AI 读到本节,必须检查项目是否已接入上述钩子与工具,缺则主动提示用户安装并给出步骤,补齐前不得声称达标,<span class="no">不得跳过</span>。</li>
     </ul>
@@ -456,7 +455,7 @@ emoji      grep -rnP '[\x{1F000}-\x{1FAFF}\x{2600}-\x{27BF}]' src/</pre>
       <li>配置走环境变量;进程无状态;日志写标准输出</li>
       <li>前端:组件单一职责且容器与展示分离,只调 API,props 显式,样式作用域限定,模板已拆小</li>
       <li>不变量已写成测试;测试与代码同次提交;API 公开方法全覆盖;异常路径已覆盖</li>
-      <li>命名无缩写,数值带单位,注释解释为什么,类顶部说明已更新;全程无 emoji</li>
+      <li>命名无缩写,数值带单位,注释解释为什么,类顶部说明已更新</li>
       <li>老代码:本次触及的片已迁入本规范结构且行为先等价;未往老文件追加业务逻辑</li>
       <li>第 14 节的钩子与工具齐全,缺失项已提示安装;已真正运行测试</li>
     </ul>
